@@ -1,0 +1,18 @@
+diff --git a/src/model.rs b/src/model.rs
+index 9928948..e0258d9 100644
+--- a/src/model.rs
++++ b/src/model.rs
+@@ -2093,7 +2093,12 @@ impl Model {
+         let search = || {
+             if beam > 1 {
+                 if let Some(dur) = &self.dur {
+-                    return self.beam_tdt(dur, enc, te, lang, beam);
++                    // TDT beam search can prefer a path that jumps over speech (fewer tokens, fewer penalties):
++                    // when it writes clearly less than greedy decoding (a few tokens more than 5%), trust greedy.
++                    let b = self.beam_tdt(dur, enc, te, lang, beam);
++                    let mut dec = Decoding::new(self, lang);
++                    let g = self.greedy(enc, te, lang, &mut dec, 0);
++                    return if g.len() > b.len() + (b.len() / 20).max(4) { g } else { b };
+                 }
+                 let mut hyps = self.start_beam(lang);
+                 self.beam_rnnt(enc, te, lang, &mut hyps, 0, beam);
