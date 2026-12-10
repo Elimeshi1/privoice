@@ -103,7 +103,7 @@ def build(lc, S):
             f'<div class="center" id="priv" style="justify-content:flex-start;padding-top:110px"><div class="shieldx" id="shield">{ic("lock")}</div>'
             f'<h1 id="ptitle" style="font-size:96px;margin-top:60px">{E(sh["s4"])}</h1><p id="psub" style="max-width:1300px">{E(sh["s4sub"])}</p></div>'
             f'<div class="chipc" id="chips">{chips}</div>'
-            f'<div class="center" id="end"><div class="lgo" id="elogo">{LOGO}</div><h1>Privoice</h1><p>apps.elimeshi.top/privoice</p></div>')
+            f'<div class="center" id="end"><div class="lgo" id="elogo">{LOGO}</div><h1>Privoice</h1><p>{E(sh["s1"])} · {E(sh["s1sub"])}</p></div>')
     return (f'<!DOCTYPE html><html lang="{lc["_bcp"]}" dir="{lc["dir"]}"><head><meta charset="utf-8"><style>{PCSS}</style></head>'
             f'<body>{body}<script>const D={json.dumps(data, ensure_ascii=False)};{JS}</script></body></html>')
 
