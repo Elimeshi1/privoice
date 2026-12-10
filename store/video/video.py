@@ -1,7 +1,7 @@
 # Renders an animated explainer of Privoice's foreground services (for the Play Console FGS declaration).
 # Not a screen recording: keyframes are drawn with the store renderer's UI, then cross-faded into frames.
 # Run: python3 store/video/video.py  ->  store/video/privoice-fgs-demo.mp4 (720x1280, 30 fps)
-import os, sys, subprocess, tempfile, shutil, json
+import os, re, sys, subprocess, tempfile, shutil, json
 from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
@@ -38,7 +38,7 @@ def chat(sel=False, sheet=False):
     name = SAMPLE and "Dana"
     c = (f'<div class="chat"><div class="hdr">{ic("back")}<div class="av">D</div>{name}</div>'
          f'<div class="bub" style="margin-top:calc(var(--d)*20)"><div class="pl">{ic("play")}</div><div class="wf">{wave(28, 3)}</div><span class="du">0:21</span></div>'
-         f'<div class="bub{" sel" if sel else ""}"><div class="pl">{ic("play")}</div><div class="wf">{wave(28, 11)}</div><span class="du">{SAMPLE["dur"]}</span></div></div>')
+         f'<div class="bub tgt{" sel" if sel else ""}"><div class="pl">{ic("play")}</div><div class="wf">{wave(28, 11)}</div><span class="du">{SAMPLE["dur"]}</span></div></div>')
     if sheet:
         c += (f'<div class="sheet" style="z-index:5"><div class="grab"></div><div class="tt">{E(S["share"])}</div><div class="apps">'
               + "".join('<div class="app"><div class="ico"></div><div class="lb"></div></div>' for _ in range(3))
@@ -82,13 +82,24 @@ KEYS = {
  "end": html('<div class="card2"><div class="lg">' + LOGO + '</div><h1>Privoice</h1><p>Audio is processed on the device<br>and never uploaded.</p>'
              '<p style="font-size:28px">apps.elimeshi.top/privoice</p></div>'),
 }
-# (key, hold seconds, crossfade-in seconds, tap point drawn during the hold)
-TIMELINE = [("title", 3, 0, None), ("chat", 2.5, .5, (330, 330)), ("sheet", 3, .4, (585, 1105)),
+# (key, hold seconds, crossfade-in seconds, CSS selector of the element tapped at the end of the hold)
+TIMELINE = [("title", 3, 0, None), ("chat", 2.5, .5, ".bub.tgt"), ("sheet", 3, .4, ".app.me .ico"),
             ("dl0", .8, .4, None), ("dl20", .6, .3, None), ("dl45", .6, .3, None), ("dl70", .6, .3, None), ("dl90", .6, .3, None), ("dl100", 1.2, .3, None),
             ("tr0", .8, .4, None), ("tr30", .7, .3, None), ("tr60", .7, .3, None), ("tr85", .7, .3, None), ("tr100", 1, .3, None),
-            ("done", 3.5, .4, (360, 200)), ("detail", 4, .5, None), ("end", 3.5, .5, None)]
+            ("done", 3.5, .4, ".notif"), ("detail", 4, .5, None), ("end", 3.5, .5, None)]
 # Captions stay on screen across the progress frames, so give the reader time to read them:
 TIMELINE = [(k, h + (1.5 if k in ("dl0", "tr0") else 0), f, t) for k, h, f, t in TIMELINE]
+
+def center(doc, sel):
+    """Centre of the element matching sel, measured in the same headless Chrome layout used for the frames."""
+    probe = doc.replace("</body>", "<script>const r=document.querySelector(%r).getBoundingClientRect();"
+                        "document.title='C'+Math.round(r.x+r.width/2)+','+Math.round(r.y+r.height/2)</script></body>" % sel)
+    with tempfile.TemporaryDirectory() as prof:
+        h = os.path.join(prof, "p.html"); open(h, "w").write(probe)
+        out = subprocess.run([CHROME, "--headless=new", "--disable-gpu", f"--user-data-dir={prof}", f"--window-size={W},{H}",
+                              "--dump-dom", "file://" + h], capture_output=True, text=True, check=True).stdout
+    x, y = re.search(r"<title>C(-?\d+),(-?\d+)</title>", out).groups()
+    return int(x), int(y)
 
 def shoot(name, doc, tmp):
     h = os.path.join(tmp, name + ".html"); png = os.path.join(tmp, name + ".png")
@@ -112,6 +123,8 @@ def main():
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(4) as ex:
         imgs = dict(zip(KEYS, ex.map(lambda k: shoot(k, KEYS[k], tmp), KEYS)))
+        taps = {k: center(KEYS[k], t) for k, _, _, t in TIMELINE if t}
+    print("tap points:", taps)
     n, prev = 0, None
     def emit(im):
         nonlocal n; im.save(os.path.join(frames, f"{n:05d}.png"), compress_level=1); n += 1
@@ -122,7 +135,7 @@ def main():
         hf = int(hold * FPS)
         for i in range(hf):
             if tp and i >= hf - 18:
-                emit(tap(cur, tp, (i - (hf - 18)) / 18))
+                emit(tap(cur, taps[key], (i - (hf - 18)) / 18))
             else:
                 emit(cur)
         prev = cur
