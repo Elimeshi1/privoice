@@ -1,0 +1,12 @@
+#!/bin/bash
+# When main is pushed with a version that has no GitHub release yet, publish it in the background
+# (tools/release.sh waits for the push to land, builds that commit and uploads the APK). Log: .git/release.log
+root=$(git rev-parse --show-toplevel)
+while read -r local_ref local_sha remote_ref _; do
+  [ "$remote_ref" = "refs/heads/main" ] && [ "$local_sha" != "0000000000000000000000000000000000000000" ] || continue
+  name=$(git show "$local_sha:app/build.gradle.kts" | sed -n 's/.*versionName = "\(.*\)".*/\1/p')
+  git ls-remote --exit-code --tags origin "refs/tags/v$name" >/dev/null 2>&1 && continue
+  echo "pre-push: v$name has no release yet; publishing it in the background (log: .git/release.log)"
+  nohup "$root/tools/release.sh" "$local_sha" > "$root/.git/release.log" 2>&1 &
+done
+exit 0

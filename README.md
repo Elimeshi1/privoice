@@ -43,6 +43,15 @@ repository (pinned commit) and checks for updates once a day on Wi-Fi.
 4. **Install on a phone**: `adb install --user 0 -r app/build/outputs/apk/debug/app-debug.apk`
    (`--user 0` matters on Samsung phones with Dual Apps, otherwise the app is installed twice).
 
+## Releases
+
+Every version is published on the [Releases](https://github.com/Elimeshi1/privoice/releases) page with a signed APK.
+To release: bump `versionCode` and `versionName` in `app/build.gradle.kts`, commit, push to `main`.
+The `pre-push` hook (`.githooks/`, enabled with `git config core.hooksPath .githooks` once per clone) sees a version
+with no release yet and runs `tools/release.sh` in the background: it builds that exact commit in a clean worktree,
+checks the APK is signed with the Privoice key, and creates the release with the APK and the changes since the last
+tag (log: `.git/release.log`). The signing key never leaves this machine.
+
 ## License
 
 GPL-3.0-or-later, see `LICENSE`.
