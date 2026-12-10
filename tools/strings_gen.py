@@ -5,7 +5,8 @@ result_title full_text_hint copy share failed unsupported_title unsupported_text
 share_chooser no_audio_received no_read_permission transcribing_n transcribing_one no_audio_track model_load_failed download_failed untitled home_title
 languages search_hint clear no_results empty_title empty_sub step1_title step1_sub step2_title step2_sub
 step3_title step3_sub back delete delete_question cancel today_at yesterday_at langs_info installed_size
-downloading_pct update_available download size_mb""".split()
+downloading_pct update_available download size_mb
+timestamps share_as_text share_as_srt share_as_vtt""".split()
 
 T = {}
 T[""] = [  # English (default)
@@ -247,6 +248,9 @@ T["th"] = [
 "ภาษา", "ค้นหาข้อความ", "ล้าง", "ไม่พบผลลัพธ์", "แชร์เสียงบันทึก รับเป็นข้อความ", "ระบบตรวจหาภาษาให้อัตโนมัติ และทุกอย่างทำงานบนโทรศัพท์ของคุณ เสียงบันทึกจะไม่ออกจากเครื่อง", "เปิดข้อความเสียงหรือเสียงบันทึก", "WhatsApp, Telegram, เครื่องบันทึกเสียง, ไฟล์วิดีโอ", "แตะแชร์ แล้วเลือก “ถอดเสียง”", "แชร์หลายไฟล์พร้อมกันได้",
 "ข้อความจะส่งมาเป็นการแจ้งเตือน", "และบันทึกไว้ที่นี่เพื่อค้นหาและแชร์", "กลับ", "ลบ", "ลบข้อความนี้ใช่ไหม", "ยกเลิก", "วันนี้ %1$s", "เมื่อวาน %1$s", "ระบบตรวจหาภาษาของแต่ละไฟล์ให้อัตโนมัติ หากยังไม่มีภาษานั้นในโทรศัพท์ โมเดลของภาษา (ประมาณ 35 MB) จะดาวน์โหลดเมื่อจำเป็นครั้งแรก ภาษาใหม่ที่เพิ่มในโปรเจกต์จะแสดงที่นี่เอง", "ติดตั้งแล้ว · %1$s",
 "กำลังดาวน์โหลด… %1$d%%", "มีอัปเดต", "ดาวน์โหลด", "%1$d MB"]
+
+ADD = {'': ['Timestamps', 'Text', 'Subtitles (SRT)', 'Subtitles (WebVTT)'], 'iw': ['חותמות זמן', 'טקסט', 'כתוביות (SRT)', 'כתוביות (WebVTT)'], 'ar': ['الطوابع الزمنية', 'نص', 'ترجمة مصاحبة (SRT)', 'ترجمة مصاحبة (WebVTT)'], 'es': ['Marcas de tiempo', 'Texto', 'Subtítulos (SRT)', 'Subtítulos (WebVTT)'], 'pt': ['Marcações de tempo', 'Texto', 'Legendas (SRT)', 'Legendas (WebVTT)'], 'fr': ['Horodatage', 'Texte', 'Sous-titres (SRT)', 'Sous-titres (WebVTT)'], 'de': ['Zeitstempel', 'Text', 'Untertitel (SRT)', 'Untertitel (WebVTT)'], 'it': ['Indicazioni temporali', 'Testo', 'Sottotitoli (SRT)', 'Sottotitoli (WebVTT)'], 'ru': ['Таймкоды', 'Текст', 'Субтитры (SRT)', 'Субтитры (WebVTT)'], 'uk': ['Таймкоди', 'Текст', 'Субтитри (SRT)', 'Субтитри (WebVTT)'], 'tr': ['Zaman damgaları', 'Metin', 'Altyazı (SRT)', 'Altyazı (WebVTT)'], 'pl': ['Znaczniki czasu', 'Tekst', 'Napisy (SRT)', 'Napisy (WebVTT)'], 'nl': ['Tijdstempels', 'Tekst', 'Ondertiteling (SRT)', 'Ondertiteling (WebVTT)'], 'ja': ['タイムスタンプ', 'テキスト', '字幕（SRT）', '字幕（WebVTT）'], 'ko': ['타임스탬프', '텍스트', '자막 (SRT)', '자막 (WebVTT)'], 'zh-rCN': ['时间戳', '文本', '字幕（SRT）', '字幕（WebVTT）'], 'zh-rTW': ['時間戳記', '文字', '字幕（SRT）', '字幕（WebVTT）'], 'hi': ['टाइमस्टैम्प', 'टेक्स्ट', 'सबटाइटल (SRT)', 'सबटाइटल (WebVTT)'], 'in': ['Stempel waktu', 'Teks', 'Subtitel (SRT)', 'Subtitel (WebVTT)'], 'ms': ['Cap masa', 'Teks', 'Sari kata (SRT)', 'Sari kata (WebVTT)'], 'vi': ['Dấu thời gian', 'Văn bản', 'Phụ đề (SRT)', 'Phụ đề (WebVTT)'], 'fa': ['برچسب\u200cهای زمانی', 'متن', 'زیرنویس (SRT)', 'زیرنویس (WebVTT)'], 'cs': ['Časové značky', 'Text', 'Titulky (SRT)', 'Titulky (WebVTT)'], 'sv': ['Tidsstämplar', 'Text', 'Undertexter (SRT)', 'Undertexter (WebVTT)'], 'da': ['Tidsstempler', 'Tekst', 'Undertekster (SRT)', 'Undertekster (WebVTT)'], 'nb': ['Tidsstempler', 'Tekst', 'Undertekster (SRT)', 'Undertekster (WebVTT)'], 'ro': ['Marcaje temporale', 'Text', 'Subtitrări (SRT)', 'Subtitrări (WebVTT)'], 'el': ['Χρονοσημάνσεις', 'Κείμενο', 'Υπότιτλοι (SRT)', 'Υπότιτλοι (WebVTT)'], 'hu': ['Időbélyegek', 'Szöveg', 'Felirat (SRT)', 'Felirat (WebVTT)'], 'th': ['การประทับเวลา', 'ข้อความ', 'คำบรรยาย (SRT)', 'คำบรรยาย (WebVTT)']}
+for k, v in ADD.items(): T[k] += v
 
 BRAND = "Privoice"  # store/launcher name, the same in every locale
 for v in T.values(): v[0] = BRAND

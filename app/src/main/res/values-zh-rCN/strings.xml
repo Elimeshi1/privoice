@@ -54,4 +54,8 @@
     <string name="update_available">有更新</string>
     <string name="download">下载</string>
     <string name="size_mb">%1$d MB</string>
+    <string name="timestamps">时间戳</string>
+    <string name="share_as_text">文本</string>
+    <string name="share_as_srt">字幕（SRT）</string>
+    <string name="share_as_vtt">字幕（WebVTT）</string>
 </resources>

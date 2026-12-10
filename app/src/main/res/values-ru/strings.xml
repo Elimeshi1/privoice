@@ -54,4 +54,8 @@
     <string name="update_available">Доступно обновление</string>
     <string name="download">Скачать</string>
     <string name="size_mb">%1$d МБ</string>
+    <string name="timestamps">Таймкоды</string>
+    <string name="share_as_text">Текст</string>
+    <string name="share_as_srt">Субтитры (SRT)</string>
+    <string name="share_as_vtt">Субтитры (WebVTT)</string>
 </resources>

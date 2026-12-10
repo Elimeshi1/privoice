@@ -54,4 +54,8 @@
     <string name="update_available">มีอัปเดต</string>
     <string name="download">ดาวน์โหลด</string>
     <string name="size_mb">%1$d MB</string>
+    <string name="timestamps">การประทับเวลา</string>
+    <string name="share_as_text">ข้อความ</string>
+    <string name="share_as_srt">คำบรรยาย (SRT)</string>
+    <string name="share_as_vtt">คำบรรยาย (WebVTT)</string>
 </resources>

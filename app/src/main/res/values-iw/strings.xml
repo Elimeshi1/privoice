@@ -54,4 +54,8 @@
     <string name="update_available">יש עדכון</string>
     <string name="download">הורד</string>
     <string name="size_mb">%1$d מ״ב</string>
+    <string name="timestamps">חותמות זמן</string>
+    <string name="share_as_text">טקסט</string>
+    <string name="share_as_srt">כתוביות (SRT)</string>
+    <string name="share_as_vtt">כתוביות (WebVTT)</string>
 </resources>

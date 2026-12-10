@@ -54,4 +54,8 @@
     <string name="update_available">Uppdatering tillgänglig</string>
     <string name="download">Ladda ned</string>
     <string name="size_mb">%1$d MB</string>
+    <string name="timestamps">Tidsstämplar</string>
+    <string name="share_as_text">Text</string>
+    <string name="share_as_srt">Undertexter (SRT)</string>
+    <string name="share_as_vtt">Undertexter (WebVTT)</string>
 </resources>

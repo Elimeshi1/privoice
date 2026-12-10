@@ -54,4 +54,8 @@
     <string name="update_available">Opdatering tilgængelig</string>
     <string name="download">Download</string>
     <string name="size_mb">%1$d MB</string>
+    <string name="timestamps">Tidsstempler</string>
+    <string name="share_as_text">Tekst</string>
+    <string name="share_as_srt">Undertekster (SRT)</string>
+    <string name="share_as_vtt">Undertekster (WebVTT)</string>
 </resources>

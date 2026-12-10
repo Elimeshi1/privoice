@@ -54,4 +54,8 @@
     <string name="update_available">Güncelleme var</string>
     <string name="download">İndir</string>
     <string name="size_mb">%1$d MB</string>
+    <string name="timestamps">Zaman damgaları</string>
+    <string name="share_as_text">Metin</string>
+    <string name="share_as_srt">Altyazı (SRT)</string>
+    <string name="share_as_vtt">Altyazı (WebVTT)</string>
 </resources>

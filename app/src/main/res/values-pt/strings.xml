@@ -54,4 +54,8 @@
     <string name="update_available">Atualização disponível</string>
     <string name="download">Baixar</string>
     <string name="size_mb">%1$d MB</string>
+    <string name="timestamps">Marcações de tempo</string>
+    <string name="share_as_text">Texto</string>
+    <string name="share_as_srt">Legendas (SRT)</string>
+    <string name="share_as_vtt">Legendas (WebVTT)</string>
 </resources>

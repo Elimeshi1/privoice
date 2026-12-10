@@ -25,6 +25,8 @@ class TranscribeService : Service() {
         const val FG_ID = 1
         const val BEAM = 4
         const val LID_SECONDS = 12f
+        const val CHUNK_S = 600L
+        const val PIECE_MIN_S = 60L
         const val MAX_NOTIF_CHARS = 5000
         const val ACTION_DOWNLOAD = "download"
         const val TAG = "Transcriber"
@@ -113,7 +115,7 @@ class TranscribeService : Service() {
             .build()
 
     private var lastUpdate = 0L
-    private fun status(s: JobStatus, force: Boolean = true) {
+    @Synchronized private fun status(s: JobStatus, force: Boolean = true) {
         val now = SystemClock.elapsedRealtime()
         if (!force && now - lastUpdate < 500) return
         lastUpdate = now
@@ -163,17 +165,45 @@ class TranscribeService : Service() {
         lidSha = sha
     }
 
+    /** Pieces of about [CHUNK_S] seconds, each cut at the quietest 300 ms near its end: memory stays flat for long files. */
+    private fun plan(pcm: AudioDecoder.Pcm, chunkS: Long): List<Pair<Long, Int>> {
+        val rate = AudioDecoder.RATE.toLong()
+        val chunk = chunkS * rate
+        val out = ArrayList<Pair<Long, Int>>()
+        var start = 0L
+        while (pcm.samples - start > chunk * 6 / 5) {
+            val winStart = start + chunk - 20 * rate
+            val win = pcm.read(winStart, (20 * rate).toInt())
+            val hop = 480
+            val e = DoubleArray(win.size / hop) { f -> var x = 0.0; for (i in f * hop until (f + 1) * hop) x += win[i] * win[i]; x }
+            var best = 0; var bestSum = Double.MAX_VALUE
+            for (f in 0..e.size - 10) { val sum = (f until f + 10).sumOf { e[it] }; if (sum < bestSum) { bestSum = sum; best = f } }
+            val cut = winStart + (best + 5) * hop
+            out += start to (cut - start).toInt()
+            start = cut
+        }
+        out += start to (pcm.samples - start).toInt()
+        return out
+    }
+
     private fun process(uri: Uri) {
         val name = displayName(uri)
         val id = System.currentTimeMillis()
+        val pcmFile = java.io.File(cacheDir, "pcm_$id.raw")
+        try { transcribe(uri, name, id, pcmFile) } finally { pcmFile.delete() }
+    }
 
+    private fun transcribe(uri: Uri, name: String, id: Long, pcmFile: java.io.File) {
+        val t0 = SystemClock.elapsedRealtime()
         status(JobStatus(getString(R.string.decoding), name, 0f))
-        val audio = AudioDecoder.decode(this, uri) { p -> status(JobStatus(getString(R.string.decoding), name, p), force = false) }
-        val dur = fmtDuration(audio.seconds)
+        val pcm = AudioDecoder.decode(this, uri, pcmFile) { p -> status(JobStatus(getString(R.string.decoding), name, p), force = false) }
+        val dur = fmtDuration(pcm.seconds)
+        val tDecode = SystemClock.elapsedRealtime()
 
         status(JobStatus(getString(R.string.detecting, dur), name))
         ensureLid()
-        val top = Languages.parse(Native.lidDetect(lid, audio.pcm, LID_SECONDS))
+        val head = pcm.read(0, 90 * AudioDecoder.RATE)
+        val top = Languages.parse(Native.lidDetect(lid, head, LID_SECONDS))
         Log.i(TAG, "lid: $top")
         val choice = try { Languages.choose(this, top) } catch (e: Languages.Unsupported) {
             // maybe the project added it since the last check
@@ -189,26 +219,66 @@ class TranscribeService : Service() {
 
         val label = Languages.name(this, choice.langs.firstOrNull() ?: choice.model.langs.first())
         val title = getString(R.string.transcribing, label, dur)
-        status(JobStatus(title, name))
-        val t0 = SystemClock.elapsedRealtime()
-        val job = Native.fileNew(asr, audio.pcm, langs.joinToString(","), BEAM)
-        val sb = StringBuilder()
-        var lang = langs.firstOrNull() ?: choice.model.langs.first()
-        try {
-            while (true) {
-                val piece = Native.fileNext(job) ?: break
-                if (piece.isEmpty()) continue
-                if (sb.isNotEmpty() && !piece.startsWith("\n") && !sb.endsWith("\n")) sb.append(' ')
-                sb.append(piece)
-                val tail = if (sb.length > 300) "…" + sb.takeLast(300) else sb.toString()
-                status(JobStatus(title, tail.trim(), Native.fileProgress(job)), force = false)
+        status(JobStatus(title, name, 0f))
+        val tAsr = SystemClock.elapsedRealtime()
+        // Long files: pieces on every core at once (one thread each); short ones: one piece on the big cores.
+        val cores = Runtime.getRuntime().availableProcessors().coerceIn(1, 8)
+        val parallel = pcm.seconds > 2 * PIECE_MIN_S && cores > 2
+        val chunks = if (parallel) plan(pcm, (pcm.seconds / (4 * cores)).toLong().coerceIn(PIECE_MIN_S, CHUNK_S)) else plan(pcm, CHUNK_S)
+        val results = arrayOfNulls<List<Subtitles.W>>(chunks.size)
+        val chunkLang = arrayOfNulls<String>(chunks.size)
+        val done = FloatArray(chunks.size)
+        val live = StringBuilder()  // the first piece's text, for the notification
+        fun runChunk(i: Int) {
+            val (start, n) = chunks[i]
+            val job = Native.fileNewFromPcm(asr, pcm.file.path, start, n.toLong(), langs.joinToString(","), BEAM)
+            check(job != 0L) { getString(R.string.model_load_failed) }
+            val out = ArrayList<Subtitles.W>()
+            try {
+                while (true) {
+                    val piece = Subtitles.parse(Native.fileNext(job) ?: break, start / AudioDecoder.RATE.toFloat())
+                    out += piece
+                    done[i] = Native.fileProgress(job) * n
+                    var tail = ""
+                    if (i == 0 || !parallel) synchronized(live) {
+                        Subtitles.appendText(live, piece)
+                        tail = if (live.length > 300) "…" + live.takeLast(300) else live.toString()
+                    }
+                    val p = (chunks.withIndex().sumOf { (k, c) -> if (results[k] != null) c.second.toDouble() else 0.0 } +
+                        done.withIndex().sumOf { (k, d) -> if (results[k] == null) d.toDouble() else 0.0 }) / pcm.samples
+                    status(JobStatus(title, tail.trim().ifEmpty { name }, p.toFloat()), force = false)
+                }
+                chunkLang[i] = Native.fileLang(job)
+            } finally { Native.fileFree(job) }
+            results[i] = out
+        }
+        if (!parallel) chunks.indices.forEach(::runChunk) else {
+            Native.setThreads(asr, 1)
+            val next = java.util.concurrent.atomic.AtomicInteger()
+            val err = java.util.concurrent.atomic.AtomicReference<Throwable>()
+            val threads = (0 until minOf(cores, chunks.size)).map { w ->
+                Thread(null, {
+                    Native.unpin()
+                    android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_FOREGROUND)
+                    while (err.get() == null) {
+                        val i = next.getAndIncrement()
+                        if (i >= chunks.size) break
+                        try { runChunk(i) } catch (t: Throwable) { err.compareAndSet(null, t) }
+                    }
+                }, "asr-$w", 16L shl 20).apply { start() }
             }
-            Native.fileLang(job)?.let { lang = it }
-        } finally { Native.fileFree(job) }
-        Log.i(TAG, "transcribed ${audio.seconds}s in ${(SystemClock.elapsedRealtime() - t0) / 1000f}s ($lang)")
+            try { threads.forEach { it.join() } } finally { Native.setThreads(asr, 0) }
+            err.get()?.let { throw it }
+        }
+        val words = results.flatMap { it.orEmpty() }
+        val sb = StringBuilder().also { Subtitles.appendText(it, words) }
+        val lang = chunkLang.firstOrNull { it != null } ?: langs.firstOrNull() ?: choice.model.langs.first()
+        val tEnd = SystemClock.elapsedRealtime()
+        Log.i(TAG, "transcribed ${pcm.seconds}s ($lang, ${chunks.size} chunks): decode ${(tDecode - t0) / 1000f}s, " +
+            "recognize ${(tEnd - tAsr) / 1000f}s, total ${(tEnd - t0) / 1000f}s")
 
         val text = sb.toString().trim().ifEmpty { getString(R.string.no_speech) }
-        Store.save(this, Entry(id, name, audio.seconds, text, lang))
+        Store.save(this, Entry(id, name, pcm.seconds, text, lang, Subtitles.cues(words)))
         postResult(id, "${Languages.name(this, lang)} · $dur", text)
     }
 

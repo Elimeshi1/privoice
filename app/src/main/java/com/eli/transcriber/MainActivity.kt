@@ -66,11 +66,12 @@ class MainActivity : ComponentActivity() {
 
     /** Opened from a result notification: show that transcript and dismiss the notification (it has been read). */
     private fun handle(i: Intent) {
+        if (BuildConfig.DEBUG && i.hasExtra("seed")) Thread { Bench.run(applicationContext, i.getIntExtra("seed", 0)) }.start()
         val id = i.getLongExtra("id", 0)
         if (id == 0L) return
         getSystemService(NotificationManager::class.java).cancel(TranscribeService.notifId(id))
         route.value = "detail:$id"
-        if (i.getBooleanExtra("share", false)) Store.get(this, id)?.let { shareText(this, it.text) }
+        if (i.getBooleanExtra("share", false)) Thread { Store.get(this, id)?.let { runOnUiThread { shareText(this, it.text) } } }.start()
         i.removeExtra("id")
     }
 }
@@ -95,9 +96,14 @@ fun App(route: MutableState<String>) {
 fun HomeScreen(onOpen: (Long) -> Unit, onLangs: () -> Unit) {
     val ctx = LocalContext.current
     val ver by AppState.storeVersion.collectAsState()
-    val items = remember(ver) { Store.all(ctx) }
     val job by AppState.job.collectAsState()
     var q by rememberSaveable { mutableStateOf("") }
+    var rows by remember { mutableStateOf<List<Row>?>(null) }
+    LaunchedEffect(q, ver) {
+        if (q.isNotEmpty()) kotlinx.coroutines.delay(150)  // let typing settle
+        rows = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { Store.list(ctx, q.trim()) }
+    }
+    val items = rows.orEmpty()
     val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
     Scaffold(
@@ -112,13 +118,14 @@ fun HomeScreen(onOpen: (Long) -> Unit, onLangs: () -> Unit) {
             )
         },
     ) { pad ->
-        val filtered = items.filter { q.isBlank() || it.text.contains(q, true) || it.name.contains(q, true) }
         LazyColumn(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = pad.calculateTopPadding(), bottom = pad.calculateBottomPadding() + 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             job?.let { item(key = "job") { JobCard(it) } }
-            if (items.isEmpty()) {
+            if (rows == null) {
+                // first load
+            } else if (items.isEmpty() && q.isBlank()) {
                 if (job == null) item(key = "empty") { EmptyState() }
             } else {
                 item(key = "search") {
@@ -136,8 +143,8 @@ fun HomeScreen(onOpen: (Long) -> Unit, onLangs: () -> Unit) {
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
-                items(filtered, key = { it.id }) { e -> EntryCard(e, q) { onOpen(e.id) } }
-                if (filtered.isEmpty()) item { Text(stringResource(R.string.no_results), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp)) }
+                items(items, key = { it.id }) { e -> EntryCard(e, q.trim()) { onOpen(e.id) } }
+                if (items.isEmpty()) item { Text(stringResource(R.string.no_results), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp)) }
             }
         }
     }
@@ -155,7 +162,7 @@ fun Pill(text: String, icon: ImageVector? = null, container: Color = MaterialThe
 }
 
 @Composable
-fun EntryCard(e: Entry, q: String, onClick: () -> Unit) {
+fun EntryCard(e: Row, q: String, onClick: () -> Unit) {
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(24.dp),
@@ -172,7 +179,7 @@ fun EntryCard(e: Entry, q: String, onClick: () -> Unit) {
                 Text(fmtWhen(LocalContext.current, e.id), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Spacer(Modifier.height(10.dp))
-            Text(highlight(e.text.replace('\n', ' '), q), style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 24.sp, textDirection = TextDirection.Content),
+            Text(highlight(e.preview.replace('\n', ' '), q), style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 24.sp, textDirection = TextDirection.Content),
                 maxLines = 3, overflow = TextOverflow.Ellipsis)
         }
     }
@@ -181,10 +188,7 @@ fun EntryCard(e: Entry, q: String, onClick: () -> Unit) {
 @Composable
 private fun highlight(text: String, q: String) = buildAnnotatedString {
     if (q.isBlank()) { append(text); return@buildAnnotatedString }
-    val i = text.indexOf(q, ignoreCase = true)
-    // keep the match visible in the 3-line preview
-    val from = if (i > 80) i - 60 else 0
-    val t = (if (from > 0) "…" else "") + text.substring(from)
+    val t = text
     var start = 0
     while (true) {
         val k = t.indexOf(q, start, ignoreCase = true)
@@ -261,13 +265,20 @@ fun DetailScreen(id: Long, onBack: () -> Unit) {
     val e = remember(id) { Store.get(ctx, id) }
     if (e == null) { LaunchedEffect(Unit) { onBack() }; return }
     var confirm by remember { mutableStateOf(false) }
+    var times by rememberSaveable { mutableStateOf(false) }
+    var menu by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
             TopAppBar(
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back)) } },
                 title = { Text(e.name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium) },
-                actions = { IconButton(onClick = { confirm = true }) { Icon(Icons.Rounded.DeleteOutline, stringResource(R.string.delete)) } },
+                actions = {
+                    if (e.cues.isNotEmpty()) IconToggleButton(checked = times, onCheckedChange = { times = it }) {
+                        Icon(Icons.Rounded.Subtitles, stringResource(R.string.timestamps))
+                    }
+                    IconButton(onClick = { confirm = true }) { Icon(Icons.Rounded.DeleteOutline, stringResource(R.string.delete)) }
+                },
             )
         },
         bottomBar = {
@@ -277,8 +288,18 @@ fun DetailScreen(id: Long, onBack: () -> Unit) {
                     FilledTonalButton(onClick = { copyText(ctx, e.text) }, Modifier.weight(1f).height(52.dp)) {
                         Icon(Icons.Rounded.ContentCopy, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.copy))
                     }
-                    Button(onClick = { shareText(ctx, e.text) }, Modifier.weight(1f).height(52.dp)) {
-                        Icon(Icons.Rounded.Share, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.share))
+                    Box(Modifier.weight(1f)) {
+                        Button(onClick = { if (e.cues.isEmpty()) shareText(ctx, e.text) else menu = true }, Modifier.fillMaxWidth().height(52.dp)) {
+                            Icon(Icons.Rounded.Share, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.share))
+                        }
+                        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                            DropdownMenuItem(text = { Text(stringResource(R.string.share_as_text)) }, leadingIcon = { Icon(Icons.Rounded.Notes, null) },
+                                onClick = { menu = false; shareText(ctx, e.text) })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.share_as_srt)) }, leadingIcon = { Icon(Icons.Rounded.Subtitles, null) },
+                                onClick = { menu = false; shareFile(ctx, e.name, "srt", "application/x-subrip", Subtitles.srt(e.cues)) })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.share_as_vtt)) }, leadingIcon = { Icon(Icons.Rounded.Subtitles, null) },
+                                onClick = { menu = false; shareFile(ctx, e.name, "vtt", "text/vtt", Subtitles.vtt(e.cues)) })
+                        }
                     }
                 }
             }
@@ -295,7 +316,13 @@ fun DetailScreen(id: Long, onBack: () -> Unit) {
             Spacer(Modifier.height(16.dp))
             Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
                 SelectionContainer {
-                    Text(e.text, Modifier.padding(20.dp), style = MaterialTheme.typography.bodyLarge.copy(fontSize = 19.sp, lineHeight = 31.sp, textDirection = TextDirection.Content))
+                    if (times) Column(Modifier.padding(vertical = 12.dp)) {
+                        for (c in e.cues) Row(Modifier.padding(horizontal = 20.dp, vertical = 6.dp)) {
+                            Text(Subtitles.clock(c.start), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.width(64.dp).padding(top = 3.dp))
+                            Text(c.text.replace('\n', ' '), style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Content))
+                        }
+                    } else Text(e.text, Modifier.padding(20.dp), style = MaterialTheme.typography.bodyLarge.copy(fontSize = 19.sp, lineHeight = 31.sp, textDirection = TextDirection.Content))
                 }
             }
             Spacer(Modifier.height(16.dp))

@@ -54,4 +54,8 @@
     <string name="update_available">Có bản cập nhật</string>
     <string name="download">Tải xuống</string>
     <string name="size_mb">%1$d MB</string>
+    <string name="timestamps">Dấu thời gian</string>
+    <string name="share_as_text">Văn bản</string>
+    <string name="share_as_srt">Phụ đề (SRT)</string>
+    <string name="share_as_vtt">Phụ đề (WebVTT)</string>
 </resources>

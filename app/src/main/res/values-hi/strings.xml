@@ -54,4 +54,8 @@
     <string name="update_available">अपडेट उपलब्ध</string>
     <string name="download">डाउनलोड करें</string>
     <string name="size_mb">%1$d MB</string>
+    <string name="timestamps">टाइमस्टैम्प</string>
+    <string name="share_as_text">टेक्स्ट</string>
+    <string name="share_as_srt">सबटाइटल (SRT)</string>
+    <string name="share_as_vtt">सबटाइटल (WebVTT)</string>
 </resources>

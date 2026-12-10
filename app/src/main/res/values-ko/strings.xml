@@ -54,4 +54,8 @@
     <string name="update_available">업데이트 있음</string>
     <string name="download">다운로드</string>
     <string name="size_mb">%1$dMB</string>
+    <string name="timestamps">타임스탬프</string>
+    <string name="share_as_text">텍스트</string>
+    <string name="share_as_srt">자막 (SRT)</string>
+    <string name="share_as_vtt">자막 (WebVTT)</string>
 </resources>

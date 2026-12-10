@@ -54,4 +54,8 @@
     <string name="update_available">Frissítés érhető el</string>
     <string name="download">Letöltés</string>
     <string name="size_mb">%1$d MB</string>
+    <string name="timestamps">Időbélyegek</string>
+    <string name="share_as_text">Szöveg</string>
+    <string name="share_as_srt">Felirat (SRT)</string>
+    <string name="share_as_vtt">Felirat (WebVTT)</string>
 </resources>

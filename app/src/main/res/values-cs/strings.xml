@@ -54,4 +54,8 @@
     <string name="update_available">K dispozici je aktualizace</string>
     <string name="download">Stáhnout</string>
     <string name="size_mb">%1$d MB</string>
+    <string name="timestamps">Časové značky</string>
+    <string name="share_as_text">Text</string>
+    <string name="share_as_srt">Titulky (SRT)</string>
+    <string name="share_as_vtt">Titulky (WebVTT)</string>
 </resources>

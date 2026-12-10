@@ -54,4 +54,8 @@
     <string name="update_available">Kemas kini tersedia</string>
     <string name="download">Muat turun</string>
     <string name="size_mb">%1$d MB</string>
+    <string name="timestamps">Cap masa</string>
+    <string name="share_as_text">Teks</string>
+    <string name="share_as_srt">Sari kata (SRT)</string>
+    <string name="share_as_vtt">Sari kata (WebVTT)</string>
 </resources>

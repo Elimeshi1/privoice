@@ -54,4 +54,8 @@
     <string name="update_available">Actualizare disponibilă</string>
     <string name="download">Descarcă</string>
     <string name="size_mb">%1$d MB</string>
+    <string name="timestamps">Marcaje temporale</string>
+    <string name="share_as_text">Text</string>
+    <string name="share_as_srt">Subtitrări (SRT)</string>
+    <string name="share_as_vtt">Subtitrări (WebVTT)</string>
 </resources>

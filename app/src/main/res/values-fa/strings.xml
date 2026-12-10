@@ -54,4 +54,8 @@
     <string name="update_available">به‌روزرسانی موجود است</string>
     <string name="download">دانلود</string>
     <string name="size_mb">%1$d مگابایت</string>
+    <string name="timestamps">برچسب‌های زمانی</string>
+    <string name="share_as_text">متن</string>
+    <string name="share_as_srt">زیرنویس (SRT)</string>
+    <string name="share_as_vtt">زیرنویس (WebVTT)</string>
 </resources>

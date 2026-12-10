@@ -54,4 +54,8 @@
     <string name="update_available">Υπάρχει ενημέρωση</string>
     <string name="download">Λήψη</string>
     <string name="size_mb">%1$d MB</string>
+    <string name="timestamps">Χρονοσημάνσεις</string>
+    <string name="share_as_text">Κείμενο</string>
+    <string name="share_as_srt">Υπότιτλοι (SRT)</string>
+    <string name="share_as_vtt">Υπότιτλοι (WebVTT)</string>
 </resources>

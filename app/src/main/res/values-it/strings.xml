@@ -54,4 +54,8 @@
     <string name="update_available">Aggiornamento disponibile</string>
     <string name="download">Scarica</string>
     <string name="size_mb">%1$d MB</string>
+    <string name="timestamps">Indicazioni temporali</string>
+    <string name="share_as_text">Testo</string>
+    <string name="share_as_srt">Sottotitoli (SRT)</string>
+    <string name="share_as_vtt">Sottotitoli (WebVTT)</string>
 </resources>

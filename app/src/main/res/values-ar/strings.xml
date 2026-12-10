@@ -54,4 +54,8 @@
     <string name="update_available">يتوفر تحديث</string>
     <string name="download">تنزيل</string>
     <string name="size_mb">%1$d ميغابايت</string>
+    <string name="timestamps">الطوابع الزمنية</string>
+    <string name="share_as_text">نص</string>
+    <string name="share_as_srt">ترجمة مصاحبة (SRT)</string>
+    <string name="share_as_vtt">ترجمة مصاحبة (WebVTT)</string>
 </resources>
