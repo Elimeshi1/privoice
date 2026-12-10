@@ -48,7 +48,7 @@
     <string name="cancel">Отмена</string>
     <string name="today_at">Сегодня %1$s</string>
     <string name="yesterday_at">Вчера %1$s</string>
-    <string name="langs_info">Язык каждой записи определяется автоматически. Если языка ещё нет на телефоне, его модель (около 35 МБ) скачается при первой необходимости. Новые языки, добавленные в проект, появятся здесь сами.</string>
+    <string name="langs_info">Язык каждой записи определяется автоматически. Если языка ещё нет на телефоне, его модель (около 35 МБ) скачается при первой необходимости. Мы работаем над новыми языками.</string>
     <string name="installed_size">Установлено · %1$s</string>
     <string name="downloading_pct">Скачивание… %1$d%%</string>
     <string name="update_available">Доступно обновление</string>

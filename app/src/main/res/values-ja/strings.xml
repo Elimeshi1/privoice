@@ -48,7 +48,7 @@
     <string name="cancel">キャンセル</string>
     <string name="today_at">今日 %1$s</string>
     <string name="yesterday_at">昨日 %1$s</string>
-    <string name="langs_info">録音ごとに言語が自動で判定されます。まだ端末にない言語は、初めて必要になったときにモデル（約 35 MB）がダウンロードされます。プロジェクトに追加された新しい言語は自動的にここに表示されます。</string>
+    <string name="langs_info">録音ごとに言語が自動で判定されます。まだ端末にない言語は、初めて必要になったときにモデル（約 35 MB）がダウンロードされます。対応言語は今後も追加していきます。</string>
     <string name="installed_size">インストール済み · %1$s</string>
     <string name="downloading_pct">ダウンロード中… %1$d%%</string>
     <string name="update_available">アップデートあり</string>

@@ -48,7 +48,7 @@
     <string name="cancel">Mégse</string>
     <string name="today_at">Ma %1$s</string>
     <string name="yesterday_at">Tegnap %1$s</string>
-    <string name="langs_info">Minden felvétel nyelvét automatikusan felismeri. Ha egy nyelv még nincs a telefonon, a modellje (kb. 35 MB) az első alkalommal töltődik le, amikor szükség van rá. A projekthez hozzáadott új nyelvek maguktól megjelennek itt.</string>
+    <string name="langs_info">Minden felvétel nyelvét automatikusan felismeri. Ha egy nyelv még nincs a telefonon, a modellje (kb. 35 MB) az első alkalommal töltődik le, amikor szükség van rá. További nyelveken dolgozunk.</string>
     <string name="installed_size">Telepítve · %1$s</string>
     <string name="downloading_pct">Letöltés… %1$d%%</string>
     <string name="update_available">Frissítés érhető el</string>

@@ -48,7 +48,7 @@
     <string name="cancel">Скасувати</string>
     <string name="today_at">Сьогодні %1$s</string>
     <string name="yesterday_at">Учора %1$s</string>
-    <string name="langs_info">Мова кожного запису визначається автоматично. Якщо мови ще немає на телефоні, її модель (близько 35 МБ) завантажиться під час першої потреби. Нові мови, додані до проєкту, з’являться тут самі.</string>
+    <string name="langs_info">Мова кожного запису визначається автоматично. Якщо мови ще немає на телефоні, її модель (близько 35 МБ) завантажиться під час першої потреби. Ми працюємо над новими мовами.</string>
     <string name="installed_size">Встановлено · %1$s</string>
     <string name="downloading_pct">Завантаження… %1$d%%</string>
     <string name="update_available">Є оновлення</string>

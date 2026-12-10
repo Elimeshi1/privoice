@@ -48,7 +48,7 @@
     <string name="cancel">Zrušit</string>
     <string name="today_at">Dnes %1$s</string>
     <string name="yesterday_at">Včera %1$s</string>
-    <string name="langs_info">Jazyk každé nahrávky se rozpozná automaticky. Pokud jazyk ještě v telefonu není, jeho model (asi 35 MB) se stáhne, když je poprvé potřeba. Nové jazyky přidané do projektu se tu objeví samy.</string>
+    <string name="langs_info">Jazyk každé nahrávky se rozpozná automaticky. Pokud jazyk ještě v telefonu není, jeho model (asi 35 MB) se stáhne, když je poprvé potřeba. Pracujeme na dalších jazycích.</string>
     <string name="installed_size">Nainstalováno · %1$s</string>
     <string name="downloading_pct">Stahování… %1$d %%</string>
     <string name="update_available">K dispozici je aktualizace</string>

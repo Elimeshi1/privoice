@@ -48,7 +48,7 @@
     <string name="cancel">لغو</string>
     <string name="today_at">امروز %1$s</string>
     <string name="yesterday_at">دیروز %1$s</string>
-    <string name="langs_info">زبان هر ضبط به‌طور خودکار تشخیص داده می‌شود. اگر زبانی هنوز روی گوشی نباشد، مدل آن (حدود ۳۵ مگابایت) اولین بار که لازم شود دانلود می‌شود. زبان‌های تازه‌ای که به پروژه اضافه می‌شوند خودبه‌خود اینجا نمایش داده می‌شوند.</string>
+    <string name="langs_info">زبان هر ضبط به‌طور خودکار تشخیص داده می‌شود. اگر زبانی هنوز روی گوشی نباشد، مدل آن (حدود ۳۵ مگابایت) اولین بار که لازم شود دانلود می‌شود. در حال کار روی زبان‌های بیشتری هستیم.</string>
     <string name="installed_size">نصب‌شده · %1$s</string>
     <string name="downloading_pct">در حال دانلود… %1$d%%</string>
     <string name="update_available">به‌روزرسانی موجود است</string>

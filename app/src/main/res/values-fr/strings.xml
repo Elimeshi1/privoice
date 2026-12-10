@@ -48,7 +48,7 @@
     <string name="cancel">Annuler</string>
     <string name="today_at">Aujourd’hui %1$s</string>
     <string name="yesterday_at">Hier %1$s</string>
-    <string name="langs_info">La langue de chaque enregistrement est détectée automatiquement. Si une langue n’est pas encore sur votre téléphone, son modèle (environ 35 Mo) est téléchargé la première fois qu’il est nécessaire. Les nouvelles langues ajoutées au projet apparaissent ici d’elles-mêmes.</string>
+    <string name="langs_info">La langue de chaque enregistrement est détectée automatiquement. Si une langue n’est pas encore sur votre téléphone, son modèle (environ 35 Mo) est téléchargé la première fois qu’il est nécessaire. D’autres langues sont en préparation.</string>
     <string name="installed_size">Installé · %1$s</string>
     <string name="downloading_pct">Téléchargement… %1$d%%</string>
     <string name="update_available">Mise à jour disponible</string>

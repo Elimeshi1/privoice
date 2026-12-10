@@ -48,7 +48,7 @@
     <string name="cancel">Batal</string>
     <string name="today_at">Hari ini %1$s</string>
     <string name="yesterday_at">Kemarin %1$s</string>
-    <string name="langs_info">Bahasa setiap rekaman terdeteksi otomatis. Jika bahasa belum ada di ponsel, modelnya (sekitar 35 MB) diunduh saat pertama kali dibutuhkan. Bahasa baru yang ditambahkan ke proyek akan muncul di sini dengan sendirinya.</string>
+    <string name="langs_info">Bahasa setiap rekaman terdeteksi otomatis. Jika bahasa belum ada di ponsel, modelnya (sekitar 35 MB) diunduh saat pertama kali dibutuhkan. Kami sedang mengerjakan bahasa lainnya.</string>
     <string name="installed_size">Terpasang · %1$s</string>
     <string name="downloading_pct">Mengunduh… %1$d%%</string>
     <string name="update_available">Pembaruan tersedia</string>

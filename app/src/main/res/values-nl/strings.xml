@@ -48,7 +48,7 @@
     <string name="cancel">Annuleren</string>
     <string name="today_at">Vandaag %1$s</string>
     <string name="yesterday_at">Gisteren %1$s</string>
-    <string name="langs_info">De taal van elke opname wordt automatisch herkend. Staat een taal nog niet op je telefoon, dan wordt het model (ca. 35 MB) gedownload zodra het nodig is. Nieuwe talen die aan het project worden toegevoegd, verschijnen hier vanzelf.</string>
+    <string name="langs_info">De taal van elke opname wordt automatisch herkend. Staat een taal nog niet op je telefoon, dan wordt het model (ca. 35 MB) gedownload zodra het nodig is. We werken aan meer talen.</string>
     <string name="installed_size">Geïnstalleerd · %1$s</string>
     <string name="downloading_pct">Downloaden… %1$d%%</string>
     <string name="update_available">Update beschikbaar</string>

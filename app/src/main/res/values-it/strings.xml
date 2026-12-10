@@ -48,7 +48,7 @@
     <string name="cancel">Annulla</string>
     <string name="today_at">Oggi %1$s</string>
     <string name="yesterday_at">Ieri %1$s</string>
-    <string name="langs_info">La lingua di ogni registrazione viene rilevata automaticamente. Se una lingua non è ancora sul telefono, il suo modello (circa 35 MB) viene scaricato la prima volta che serve. Le nuove lingue aggiunte al progetto compaiono qui da sole.</string>
+    <string name="langs_info">La lingua di ogni registrazione viene rilevata automaticamente. Se una lingua non è ancora sul telefono, il suo modello (circa 35 MB) viene scaricato la prima volta che serve. Stiamo lavorando ad altre lingue.</string>
     <string name="installed_size">Installato · %1$s</string>
     <string name="downloading_pct">Download… %1$d%%</string>
     <string name="update_available">Aggiornamento disponibile</string>

@@ -48,7 +48,7 @@
     <string name="cancel">रद्द करें</string>
     <string name="today_at">आज %1$s</string>
     <string name="yesterday_at">कल %1$s</string>
-    <string name="langs_info">हर रिकॉर्डिंग की भाषा अपने-आप पहचानी जाती है। जो भाषा अभी फ़ोन पर नहीं है, उसका मॉडल (लगभग 35 MB) पहली बार ज़रूरत पड़ने पर डाउनलोड होता है। प्रोजेक्ट में जोड़ी गई नई भाषाएँ यहाँ अपने-आप दिखेंगी।</string>
+    <string name="langs_info">हर रिकॉर्डिंग की भाषा अपने-आप पहचानी जाती है। जो भाषा अभी फ़ोन पर नहीं है, उसका मॉडल (लगभग 35 MB) पहली बार ज़रूरत पड़ने पर डाउनलोड होता है। हम और भाषाओं पर काम कर रहे हैं।</string>
     <string name="installed_size">इंस्टॉल है · %1$s</string>
     <string name="downloading_pct">डाउनलोड हो रहा है… %1$d%%</string>
     <string name="update_available">अपडेट उपलब्ध</string>

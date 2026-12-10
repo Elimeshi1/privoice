@@ -48,7 +48,7 @@
     <string name="cancel">Cancelar</string>
     <string name="today_at">Hoje %1$s</string>
     <string name="yesterday_at">Ontem %1$s</string>
-    <string name="langs_info">O idioma de cada gravação é detectado automaticamente. Quando um idioma ainda não está no celular, o modelo dele (cerca de 35 MB) é baixado na primeira vez que for necessário. Novos idiomas adicionados ao projeto aparecem aqui sozinhos.</string>
+    <string name="langs_info">O idioma de cada gravação é detectado automaticamente. Quando um idioma ainda não está no celular, o modelo dele (cerca de 35 MB) é baixado na primeira vez que for necessário. Estamos trabalhando em mais idiomas.</string>
     <string name="installed_size">Instalado · %1$s</string>
     <string name="downloading_pct">Baixando… %1$d%%</string>
     <string name="update_available">Atualização disponível</string>

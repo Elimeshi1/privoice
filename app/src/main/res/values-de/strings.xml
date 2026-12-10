@@ -48,7 +48,7 @@
     <string name="cancel">Abbrechen</string>
     <string name="today_at">Heute %1$s</string>
     <string name="yesterday_at">Gestern %1$s</string>
-    <string name="langs_info">Die Sprache jeder Aufnahme wird automatisch erkannt. Ist eine Sprache noch nicht auf deinem Handy, wird ihr Modell (ca. 35 MB) beim ersten Bedarf heruntergeladen. Neue Sprachen, die dem Projekt hinzugefügt werden, erscheinen hier von selbst.</string>
+    <string name="langs_info">Die Sprache jeder Aufnahme wird automatisch erkannt. Ist eine Sprache noch nicht auf deinem Handy, wird ihr Modell (ca. 35 MB) beim ersten Bedarf heruntergeladen. Weitere Sprachen sind in Arbeit.</string>
     <string name="installed_size">Installiert · %1$s</string>
     <string name="downloading_pct">Wird heruntergeladen… %1$d%%</string>
     <string name="update_available">Update verfügbar</string>

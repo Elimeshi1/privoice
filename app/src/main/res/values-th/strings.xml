@@ -48,7 +48,7 @@
     <string name="cancel">ยกเลิก</string>
     <string name="today_at">วันนี้ %1$s</string>
     <string name="yesterday_at">เมื่อวาน %1$s</string>
-    <string name="langs_info">ระบบตรวจหาภาษาของแต่ละไฟล์ให้อัตโนมัติ หากยังไม่มีภาษานั้นในโทรศัพท์ โมเดลของภาษา (ประมาณ 35 MB) จะดาวน์โหลดเมื่อจำเป็นครั้งแรก ภาษาใหม่ที่เพิ่มในโปรเจกต์จะแสดงที่นี่เอง</string>
+    <string name="langs_info">ระบบตรวจหาภาษาของแต่ละไฟล์ให้อัตโนมัติ หากยังไม่มีภาษานั้นในโทรศัพท์ โมเดลของภาษา (ประมาณ 35 MB) จะดาวน์โหลดเมื่อจำเป็นครั้งแรก เรากำลังพัฒนาภาษาอื่นๆ เพิ่มเติม</string>
     <string name="installed_size">ติดตั้งแล้ว · %1$s</string>
     <string name="downloading_pct">กำลังดาวน์โหลด… %1$d%%</string>
     <string name="update_available">มีอัปเดต</string>

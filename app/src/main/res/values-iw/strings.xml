@@ -48,7 +48,7 @@
     <string name="cancel">ביטול</string>
     <string name="today_at">היום %1$s</string>
     <string name="yesterday_at">אתמול %1$s</string>
-    <string name="langs_info">השפה של כל הקלטה מזוהה אוטומטית. כששפה עוד לא נמצאת בטלפון, המודל שלה (כ-35 מ״ב) יורד בפעם הראשונה שצריך אותו. שפות חדשות שנוספות לפרויקט מופיעות כאן לבד.</string>
+    <string name="langs_info">השפה של כל הקלטה מזוהה אוטומטית. כששפה עוד לא נמצאת בטלפון, המודל שלה (כ-35 מ״ב) יורד בפעם הראשונה שצריך אותו. אנחנו עובדים על שפות נוספות.</string>
     <string name="installed_size">מותקן · %1$s</string>
     <string name="downloading_pct">מוריד… %1$d%%</string>
     <string name="update_available">יש עדכון</string>

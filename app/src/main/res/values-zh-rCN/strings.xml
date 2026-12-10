@@ -48,7 +48,7 @@
     <string name="cancel">取消</string>
     <string name="today_at">今天 %1$s</string>
     <string name="yesterday_at">昨天 %1$s</string>
-    <string name="langs_info">每段录音的语言都会自动识别。如果手机上还没有某种语言，首次需要时会下载其模型（约 35 MB）。项目新增的语言会自动出现在这里。</string>
+    <string name="langs_info">每段录音的语言都会自动识别。如果手机上还没有某种语言，首次需要时会下载其模型（约 35 MB）。更多语言正在开发中。</string>
     <string name="installed_size">已安装 · %1$s</string>
     <string name="downloading_pct">正在下载… %1$d%%</string>
     <string name="update_available">有更新</string>

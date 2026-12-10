@@ -48,7 +48,7 @@
     <string name="cancel">Avbryt</string>
     <string name="today_at">I dag %1$s</string>
     <string name="yesterday_at">I går %1$s</string>
-    <string name="langs_info">Språket i hvert opptak gjenkjennes automatisk. Hvis et språk ikke finnes på telefonen ennå, lastes modellen (ca. 35 MB) ned første gang den trengs. Nye språk som legges til i prosjektet, dukker opp her av seg selv.</string>
+    <string name="langs_info">Språket i hvert opptak gjenkjennes automatisk. Hvis et språk ikke finnes på telefonen ennå, lastes modellen (ca. 35 MB) ned første gang den trengs. Vi jobber med flere språk.</string>
     <string name="installed_size">Installert · %1$s</string>
     <string name="downloading_pct">Laster ned… %1$d %%</string>
     <string name="update_available">Oppdatering tilgjengelig</string>

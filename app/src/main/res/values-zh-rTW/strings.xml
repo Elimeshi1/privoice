@@ -48,7 +48,7 @@
     <string name="cancel">取消</string>
     <string name="today_at">今天 %1$s</string>
     <string name="yesterday_at">昨天 %1$s</string>
-    <string name="langs_info">每段錄音的語言都會自動辨識。如果手機上還沒有某種語言，第一次需要時會下載它的模型（約 35 MB）。專案新增的語言會自動出現在這裡。</string>
+    <string name="langs_info">每段錄音的語言都會自動辨識。如果手機上還沒有某種語言，第一次需要時會下載它的模型（約 35 MB）。更多語言正在開發中。</string>
     <string name="installed_size">已安裝 · %1$s</string>
     <string name="downloading_pct">正在下載… %1$d%%</string>
     <string name="update_available">有更新</string>

@@ -48,7 +48,7 @@
     <string name="cancel">إلغاء</string>
     <string name="today_at">اليوم %1$s</string>
     <string name="yesterday_at">أمس %1$s</string>
-    <string name="langs_info">تُكتشف لغة كل تسجيل تلقائيًا. عندما لا تكون اللغة على هاتفك بعد، يُنزَّل نموذجها (نحو 35 ميغابايت) في أول مرة تحتاجها. تظهر هنا تلقائيًا اللغات الجديدة التي تُضاف إلى المشروع.</string>
+    <string name="langs_info">تُكتشف لغة كل تسجيل تلقائيًا. عندما لا تكون اللغة على هاتفك بعد، يُنزَّل نموذجها (نحو 35 ميغابايت) في أول مرة تحتاجها. نعمل على إضافة لغات أخرى.</string>
     <string name="installed_size">مثبّت · %1$s</string>
     <string name="downloading_pct">جارٍ التنزيل… %1$d%%</string>
     <string name="update_available">يتوفر تحديث</string>

@@ -48,7 +48,7 @@
     <string name="cancel">Cancelar</string>
     <string name="today_at">Hoy %1$s</string>
     <string name="yesterday_at">Ayer %1$s</string>
-    <string name="langs_info">El idioma de cada grabación se detecta automáticamente. Si un idioma aún no está en tu teléfono, su modelo (unos 35 MB) se descarga la primera vez que se necesita. Los idiomas nuevos que se añadan al proyecto aparecerán aquí solos.</string>
+    <string name="langs_info">El idioma de cada grabación se detecta automáticamente. Si un idioma aún no está en tu teléfono, su modelo (unos 35 MB) se descarga la primera vez que se necesita. Estamos trabajando en más idiomas.</string>
     <string name="installed_size">Instalado · %1$s</string>
     <string name="downloading_pct">Descargando… %1$d%%</string>
     <string name="update_available">Actualización disponible</string>

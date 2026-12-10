@@ -48,7 +48,7 @@
     <string name="cancel">Anulează</string>
     <string name="today_at">Azi %1$s</string>
     <string name="yesterday_at">Ieri %1$s</string>
-    <string name="langs_info">Limba fiecărei înregistrări este detectată automat. Dacă o limbă nu este încă pe telefon, modelul ei (circa 35 MB) se descarcă prima dată când e nevoie. Limbile noi adăugate în proiect apar aici de la sine.</string>
+    <string name="langs_info">Limba fiecărei înregistrări este detectată automat. Dacă o limbă nu este încă pe telefon, modelul ei (circa 35 MB) se descarcă prima dată când e nevoie. Lucrăm la mai multe limbi.</string>
     <string name="installed_size">Instalat · %1$s</string>
     <string name="downloading_pct">Se descarcă… %1$d%%</string>
     <string name="update_available">Actualizare disponibilă</string>

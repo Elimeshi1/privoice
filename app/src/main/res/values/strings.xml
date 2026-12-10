@@ -48,7 +48,7 @@
     <string name="cancel">Cancel</string>
     <string name="today_at">Today %1$s</string>
     <string name="yesterday_at">Yesterday %1$s</string>
-    <string name="langs_info">The language of each recording is detected automatically. When a language isn\'t on your phone yet, its model (about 35 MB) downloads the first time it\'s needed. New languages added to the project appear here on their own.</string>
+    <string name="langs_info">The language of each recording is detected automatically. When a language isn\'t on your phone yet, its model (about 35 MB) downloads the first time it\'s needed. More languages are on the way.</string>
     <string name="installed_size">Installed · %1$s</string>
     <string name="downloading_pct">Downloading… %1$d%%</string>
     <string name="update_available">Update available</string>

@@ -48,7 +48,7 @@
     <string name="cancel">İptal</string>
     <string name="today_at">Bugün %1$s</string>
     <string name="yesterday_at">Dün %1$s</string>
-    <string name="langs_info">Her kaydın dili otomatik algılanır. Bir dil henüz telefonunuzda yoksa, modeli (yaklaşık 35 MB) ilk gerektiğinde indirilir. Projeye eklenen yeni diller burada kendiliğinden görünür.</string>
+    <string name="langs_info">Her kaydın dili otomatik algılanır. Bir dil henüz telefonunuzda yoksa, modeli (yaklaşık 35 MB) ilk gerektiğinde indirilir. Daha fazla dil üzerinde çalışıyoruz.</string>
     <string name="installed_size">Yüklü · %1$s</string>
     <string name="downloading_pct">İndiriliyor… %%%1$d</string>
     <string name="update_available">Güncelleme var</string>

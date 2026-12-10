@@ -48,7 +48,7 @@
     <string name="cancel">Hủy</string>
     <string name="today_at">Hôm nay %1$s</string>
     <string name="yesterday_at">Hôm qua %1$s</string>
-    <string name="langs_info">Ngôn ngữ của mỗi bản ghi được nhận diện tự động. Nếu điện thoại chưa có một ngôn ngữ, mô hình của nó (khoảng 35 MB) sẽ được tải xuống ở lần đầu cần dùng. Ngôn ngữ mới được thêm vào dự án sẽ tự xuất hiện ở đây.</string>
+    <string name="langs_info">Ngôn ngữ của mỗi bản ghi được nhận diện tự động. Nếu điện thoại chưa có một ngôn ngữ, mô hình của nó (khoảng 35 MB) sẽ được tải xuống ở lần đầu cần dùng. Chúng tôi đang bổ sung thêm ngôn ngữ.</string>
     <string name="installed_size">Đã cài · %1$s</string>
     <string name="downloading_pct">Đang tải xuống… %1$d%%</string>
     <string name="update_available">Có bản cập nhật</string>

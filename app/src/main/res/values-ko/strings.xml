@@ -48,7 +48,7 @@
     <string name="cancel">취소</string>
     <string name="today_at">오늘 %1$s</string>
     <string name="yesterday_at">어제 %1$s</string>
-    <string name="langs_info">녹음마다 언어가 자동으로 감지됩니다. 아직 휴대전화에 없는 언어는 처음 필요할 때 모델(약 35MB)이 다운로드됩니다. 프로젝트에 새로 추가된 언어는 여기에 자동으로 표시됩니다.</string>
+    <string name="langs_info">녹음마다 언어가 자동으로 감지됩니다. 아직 휴대전화에 없는 언어는 처음 필요할 때 모델(약 35MB)이 다운로드됩니다. 더 많은 언어를 준비하고 있습니다.</string>
     <string name="installed_size">설치됨 · %1$s</string>
     <string name="downloading_pct">다운로드 중… %1$d%%</string>
     <string name="update_available">업데이트 있음</string>

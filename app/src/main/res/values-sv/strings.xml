@@ -48,7 +48,7 @@
     <string name="cancel">Avbryt</string>
     <string name="today_at">I dag %1$s</string>
     <string name="yesterday_at">I går %1$s</string>
-    <string name="langs_info">Språket i varje inspelning identifieras automatiskt. Om ett språk inte finns på telefonen än laddas dess modell (cirka 35 MB) ned första gången den behövs. Nya språk som läggs till i projektet visas här av sig själva.</string>
+    <string name="langs_info">Språket i varje inspelning identifieras automatiskt. Om ett språk inte finns på telefonen än laddas dess modell (cirka 35 MB) ned första gången den behövs. Vi arbetar på fler språk.</string>
     <string name="installed_size">Installerad · %1$s</string>
     <string name="downloading_pct">Laddar ned… %1$d %%</string>
     <string name="update_available">Uppdatering tillgänglig</string>
