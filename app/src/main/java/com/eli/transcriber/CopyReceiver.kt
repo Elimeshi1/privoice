@@ -1,5 +1,6 @@
 package com.eli.transcriber
 
+import android.app.NotificationManager
 import android.content.BroadcastReceiver
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -9,8 +10,10 @@ import android.widget.Toast
 
 class CopyReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
-        val e = Store.get(ctx, intent.getLongExtra("id", 0)) ?: return
+        val id = intent.getLongExtra("id", 0)
+        val e = Store.get(ctx, id) ?: return
         copyText(ctx, e.text)
+        ctx.getSystemService(NotificationManager::class.java).cancel(TranscribeService.notifId(id))
     }
 }
 
@@ -21,5 +24,5 @@ fun copyText(ctx: Context, text: String) {
 
 fun shareText(ctx: Context, text: String) {
     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
-    ctx.startActivity(Intent.createChooser(send, "שתף תמלול"))
+    ctx.startActivity(Intent.createChooser(send, "שתף תמלול").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 }

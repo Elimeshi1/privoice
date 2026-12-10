@@ -5,6 +5,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.graphics.drawable.Icon
@@ -13,6 +14,7 @@ import android.os.Build
 import android.os.IBinder
 import android.os.SystemClock
 import android.provider.OpenableColumns
+import android.util.Log
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicInteger
 
@@ -21,15 +23,25 @@ class TranscribeService : Service() {
         const val CH_PROGRESS = "progress"
         const val CH_RESULT = "result"
         const val FG_ID = 1
-        const val LANGS = "he"
         const val BEAM = 4
+        const val LID_SECONDS = 12f
         const val MAX_NOTIF_CHARS = 5000
+        const val ACTION_DOWNLOAD = "download"
+        const val TAG = "Transcriber"
 
-        // one worker thread for the process: the models are loaded on it and it is pinned to the big cores
+        // one worker thread for recognition: the models are loaded on it and it is pinned to the big cores
         private val worker = Executors.newSingleThreadExecutor { Thread(it, "asr").apply { priority = Thread.MAX_PRIORITY } }
-        @Volatile private var models = 0L
+        private val downloader = Executors.newSingleThreadExecutor { Thread(it, "download") }
+        @Volatile private var vad: ByteArray? = null
+        @Volatile private var para: ByteArray? = null
+        @Volatile private var lid = 0L
+        @Volatile private var asr = 0L
+        @Volatile private var asrFile: String? = null
 
         fun notifId(id: Long) = (id and 0x7fffffff).toInt()
+
+        fun download(ctx: Context, file: String) =
+            ctx.startForegroundService(Intent(ctx, TranscribeService::class.java).setAction(ACTION_DOWNLOAD).putExtra("file", file))
     }
 
     private val pending = AtomicInteger(0)
@@ -47,21 +59,30 @@ class TranscribeService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         lastStartId = startId
+        startFg(progressNotif(JobStatus("ממתין…")))
+        if (intent?.action == ACTION_DOWNLOAD) {
+            val m = Languages.model(intent.getStringExtra("file") ?: return START_NOT_STICKY)
+            run(downloader) { fetch(m) }
+            return START_NOT_STICKY
+        }
         val uris = mutableListOf<Uri>()
         intent?.clipData?.let { c -> for (i in 0 until c.itemCount) c.getItemAt(i).uri?.let(uris::add) }
-        startFg(progress("ממתין…", null, -1f))
         if (uris.isEmpty() && pending.get() == 0) { finishIfIdle(); return START_NOT_STICKY }
-        for (uri in uris) {
-            pending.incrementAndGet()
-            worker.execute {
-                try { process(uri) } catch (t: Throwable) { postError(uri, t) }
-                finally {
-                    if (uri.scheme == "file") uri.path?.let { java.io.File(it).delete() }
-                    if (pending.decrementAndGet() == 0) finishIfIdle()
-                }
-            }
+        for (uri in uris) run(worker, cleanup = { if (uri.scheme == "file") uri.path?.let { java.io.File(it).delete() } }) {
+            try { process(uri) } catch (t: Throwable) { postError(t) }
         }
         return START_NOT_STICKY
+    }
+
+    private fun run(ex: java.util.concurrent.ExecutorService, cleanup: () -> Unit = {}, task: () -> Unit) {
+        pending.incrementAndGet()
+        ex.execute {
+            try { task() } catch (t: Throwable) { Log.e(TAG, "task failed", t) }
+            finally {
+                cleanup()
+                if (pending.decrementAndGet() == 0) { AppState.job.value = null; finishIfIdle() }
+            }
+        }
     }
 
     override fun onTimeout(startId: Int, fgsType: Int) { stopSelf() }
@@ -77,17 +98,25 @@ class TranscribeService : Service() {
         startForeground(FG_ID, n, type)
     }
 
-    private fun progress(title: String, body: String?, p: Float): Notification =
+    private fun progressNotif(s: JobStatus): Notification =
         Notification.Builder(this, CH_PROGRESS)
-            .setSmallIcon(R.drawable.ic_mic)
-            .setContentTitle(title)
+            .setSmallIcon(R.drawable.ic_notif)
+            .setContentTitle(s.title)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
-            .setProgress(1000, (p.coerceIn(0f, 1f) * 1000).toInt(), p < 0)
-            .apply { if (!body.isNullOrBlank()) { setContentText(body); style = Notification.BigTextStyle().bigText(body) } }
+            .setContentIntent(PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
+            .setProgress(1000, (s.progress.coerceIn(0f, 1f) * 1000).toInt(), s.progress < 0)
+            .apply { if (!s.detail.isNullOrBlank()) { setContentText(s.detail); style = Notification.BigTextStyle().bigText(s.detail) } }
             .build()
 
-    private fun update(title: String, body: String? = null, p: Float = -1f) = nm.notify(FG_ID, progress(title, body, p))
+    private var lastUpdate = 0L
+    private fun status(s: JobStatus, force: Boolean = true) {
+        val now = SystemClock.elapsedRealtime()
+        if (!force && now - lastUpdate < 500) return
+        lastUpdate = now
+        AppState.job.value = s
+        nm.notify(FG_ID, progressNotif(s))
+    }
 
     private fun displayName(uri: Uri): String = try {
         contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
@@ -95,86 +124,105 @@ class TranscribeService : Service() {
         }
     } catch (_: Exception) { null } ?: (uri.lastPathSegment ?: "הקלטה")
 
-    // the build unpacks models/*.gz into the APK (aapt strips .gz), so assets are plain files
     private fun asset(name: String) = assets.open(name).use { it.readBytes() }
 
-    private fun ensureModels() {
-        if (models != 0L) return
-        update("טוען מודל…")
-        models = Native.load(asset("he.tzf"), asset("silero_vad.onnx"), asset("tinypar.tpar"))
-        check(models != 0L) { "טעינת המודל נכשלה" }
+    private fun fetch(m: AsrModel) {
+        val name = Languages.modelName(m)
+        try {
+            ModelFiles.download(this, m) { p ->
+                AppState.downloads.value = AppState.downloads.value + (m.file to p)
+                status(JobStatus("מוריד מודל · $name", "%.0f מ״ב".format(m.mb), p), force = false)
+            }
+        } finally { AppState.downloads.value = AppState.downloads.value - m.file }
+    }
+
+    private fun ensureAsr(m: AsrModel) {
+        if (asrFile == m.file && asr != 0L) return
+        status(JobStatus("טוען מודל · ${Languages.modelName(m)}"))
+        if (asr != 0L) { Native.free(asr); asr = 0L; asrFile = null }
+        val v = vad ?: asset("silero_vad.onnx").also { vad = it }
+        val p = para ?: asset("tinypar.tpar").also { para = it }
+        asr = Native.load(ModelFiles.bytes(this, m), v, p)
+        check(asr != 0L) { "טעינת המודל נכשלה" }
+        asrFile = m.file
     }
 
     private fun process(uri: Uri) {
         val name = displayName(uri)
         val id = System.currentTimeMillis()
-        ensureModels()
 
-        var last = 0L
-        fun throttled(block: () -> Unit) {
-            val now = SystemClock.elapsedRealtime()
-            if (now - last > 700) { last = now; block() }
-        }
-
-        update("מפענח שמע · $name", null, 0f)
-        val audio = AudioDecoder.decode(this, uri) { p -> throttled { update("מפענח שמע · $name", null, p) } }
+        status(JobStatus("מפענח שמע", name, 0f))
+        val audio = AudioDecoder.decode(this, uri) { p -> status(JobStatus("מפענח שמע", name, p), force = false) }
         val dur = fmtDuration(audio.seconds)
-        update("מתמלל · $dur", name, -1f)
 
+        status(JobStatus("מזהה שפה · $dur", name))
+        if (lid == 0L) lid = Native.lidLoad(asset("tinylid.bin"))
+        val top = Languages.parse(Native.lidDetect(lid, audio.pcm, LID_SECONDS))
+        Log.i(TAG, "lid: $top")
+        val choice = Languages.choose(top)
+
+        if (!ModelFiles.isReady(this, choice.model)) {
+            pending.incrementAndGet()  // keep the service alive while the download runs on this thread
+            try { fetch(choice.model) } finally { pending.decrementAndGet() }
+        }
+        ensureAsr(choice.model)
+
+        val label = Languages.name(choice.langs.firstOrNull() ?: "he")
+        status(JobStatus("מתמלל · $label · $dur", name))
         val t0 = SystemClock.elapsedRealtime()
-        val job = Native.fileNew(models, audio.pcm, LANGS, BEAM)
+        val job = Native.fileNew(asr, audio.pcm, choice.langs.joinToString(","), BEAM)
         val sb = StringBuilder()
+        var lang = choice.langs.firstOrNull() ?: "he"
         try {
             while (true) {
                 val piece = Native.fileNext(job) ?: break
                 if (piece.isEmpty()) continue
                 if (sb.isNotEmpty() && !piece.startsWith("\n") && !sb.endsWith("\n")) sb.append(' ')
                 sb.append(piece)
-                throttled {
-                    val tail = if (sb.length > 400) "…" + sb.takeLast(400) else sb.toString()
-                    update("מתמלל · $dur", tail.trim(), Native.fileProgress(job))
-                }
+                val tail = if (sb.length > 300) "…" + sb.takeLast(300) else sb.toString()
+                status(JobStatus("מתמלל · $label · $dur", tail.trim(), Native.fileProgress(job)), force = false)
             }
+            Native.fileLang(job)?.let { lang = it }
         } finally { Native.fileFree(job) }
-        val secs = (SystemClock.elapsedRealtime() - t0) / 1000f
-        android.util.Log.i("Transcriber", "transcribed ${audio.seconds}s in ${secs}s")
+        Log.i(TAG, "transcribed ${audio.seconds}s in ${(SystemClock.elapsedRealtime() - t0) / 1000f}s ($lang)")
 
         val text = sb.toString().trim().ifEmpty { "(לא זוהה דיבור)" }
-        Store.save(this, Entry(id, name, audio.seconds, text))
-        postResult(id, dur, text)
+        Store.save(this, Entry(id, name, audio.seconds, text, lang))
+        postResult(id, "${Languages.name(lang)} · $dur", text)
     }
 
-    private fun postResult(id: Long, dur: String, text: String) {
+    private fun postResult(id: Long, meta: String, text: String) {
         val nid = notifId(id)
         val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-        val open = PendingIntent.getActivity(this, nid,
-            Intent(this, ResultActivity::class.java).putExtra("id", id).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), flags)
-        val share = PendingIntent.getActivity(this, nid + 1,
-            Intent(this, ResultActivity::class.java).putExtra("id", id).putExtra("share", true)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), flags)
-        val copy = PendingIntent.getBroadcast(this, nid,
-            Intent(this, CopyReceiver::class.java).putExtra("id", id), flags)
-        val icon = Icon.createWithResource(this, R.drawable.ic_mic)
+        fun openIntent(share: Boolean) = Intent(this, MainActivity::class.java).putExtra("id", id).putExtra("share", share)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        val open = PendingIntent.getActivity(this, nid, openIntent(false), flags)
+        val share = PendingIntent.getActivity(this, nid + 1, openIntent(true), flags)
+        val copy = PendingIntent.getBroadcast(this, nid, Intent(this, CopyReceiver::class.java).putExtra("id", id), flags)
+        val icon = Icon.createWithResource(this, R.drawable.ic_notif)
         val shown = if (text.length > MAX_NOTIF_CHARS) text.take(MAX_NOTIF_CHARS) + "…\n(הטקסט המלא — לחצו לפתיחה)" else text
         val n = Notification.Builder(this, CH_RESULT)
-            .setSmallIcon(R.drawable.ic_mic)
-            .setContentTitle("תמלול · $dur")
+            .setSmallIcon(R.drawable.ic_notif)
+            .setColor(getColor(R.color.brand))
+            .setContentTitle("תמלול · $meta")
             .setContentText(text.lineSequence().first())
             .setStyle(Notification.BigTextStyle().bigText(shown))
             .setContentIntent(open)
+            .setAutoCancel(true)
             .addAction(Notification.Action.Builder(icon, "העתק", copy).build())
             .addAction(Notification.Action.Builder(icon, "שתף", share).build())
-            .addAction(Notification.Action.Builder(icon, "פתח", open).build())
             .build()
         nm.notify(nid, n)
     }
 
-    private fun postError(uri: Uri, t: Throwable) {
-        android.util.Log.e("Transcriber", "failed: $uri", t)
+    private fun postError(t: Throwable) {
+        Log.e(TAG, "failed", t)
         val n = Notification.Builder(this, CH_RESULT)
-            .setSmallIcon(R.drawable.ic_mic)
-            .setContentTitle("התמלול נכשל")
+            .setSmallIcon(R.drawable.ic_notif)
+            .setColor(getColor(R.color.brand))
+            .setContentTitle(if (t is Languages.Unsupported) "שפה לא נתמכת" else "התמלול נכשל")
             .setContentText(t.message ?: t.javaClass.simpleName)
+            .setAutoCancel(true)
             .build()
         nm.notify(notifId(System.currentTimeMillis()), n)
     }

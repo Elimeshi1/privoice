@@ -5,12 +5,15 @@ edition = "2024"
 license = "GPL-3.0-or-later"
 
 [lib]
-crate-type = ["cdylib"]
+crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 tinyasr = { path = "../tinyasr" }
 jni = { version = "0.21", default-features = false }
 libc = "0.2"
+
+[build-dependencies]
+cc = "1"
 
 [profile.release]
 opt-level = 3

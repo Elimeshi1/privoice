@@ -1,63 +1,377 @@
 package com.eli.transcriber
 
-import android.app.Activity
+import android.app.NotificationManager
 import android.content.Intent
-import android.graphics.Typeface
 import android.os.Bundle
-import android.text.format.DateFormat
-import android.view.View
-import android.view.ViewGroup
-import android.widget.BaseAdapter
-import android.widget.LinearLayout
-import android.widget.ListView
-import android.widget.TextView
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
-/** History of transcripts. */
-class MainActivity : Activity() {
-    private lateinit var list: ListView
-    private lateinit var empty: TextView
-    private var items: List<Entry> = emptyList()
+class MainActivity : ComponentActivity() {
+    private val route = mutableStateOf("home")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        root.addView(TextView(this).apply {
-            text = "תמלולים"; textSize = 26f; setTypeface(typeface, Typeface.BOLD)
-        })
-        root.addView(TextView(this).apply {
-            text = "שתפו הקלטה או הודעה קולית (וואטסאפ, טלגרם, רשמקול) ל\"תמלל\" — הטקסט יגיע בהתראה. הכול רץ על הטלפון, בלי אינטרנט."
-            textSize = 14f; alpha = 0.7f; setPadding(0, dp(4), 0, dp(12))
-        })
-        empty = TextView(this).apply { text = "עדיין אין תמלולים"; textSize = 16f; alpha = 0.5f; setPadding(0, dp(24), 0, 0) }
-        root.addView(empty)
-        list = ListView(this).apply { divider = null }
-        root.addView(list, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
-        list.setOnItemClickListener { _, _, pos, _ ->
-            startActivity(Intent(this, ResultActivity::class.java).putExtra("id", items[pos].id))
-        }
-        setContentView(root)
-        fitBars(root, dp(16))
+        enableEdgeToEdge()
+        savedInstanceState?.getString("route")?.let { route.value = it }
+        handle(intent)
+        setContent { AppTheme { App(route) } }
     }
 
-    override fun onResume() {
-        super.onResume()
-        items = Store.all(this)
-        empty.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
-        list.adapter = object : BaseAdapter() {
-            override fun getCount() = items.size
-            override fun getItem(p: Int) = items[p]
-            override fun getItemId(p: Int) = items[p].id
-            override fun getView(p: Int, convert: View?, parent: ViewGroup): View {
-                val e = items[p]
-                val v = (convert as? LinearLayout) ?: LinearLayout(this@MainActivity).apply {
-                    orientation = LinearLayout.VERTICAL; setPadding(0, dp(10), 0, dp(10))
-                    addView(TextView(context).apply { textSize = 12f; alpha = 0.6f })
-                    addView(TextView(context).apply { textSize = 16f; maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END })
+    override fun onSaveInstanceState(out: Bundle) { super.onSaveInstanceState(out); out.putString("route", route.value) }
+
+    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); handle(intent) }
+
+    /** Opened from a result notification: show that transcript and dismiss the notification (it has been read). */
+    private fun handle(i: Intent) {
+        val id = i.getLongExtra("id", 0)
+        if (id == 0L) return
+        getSystemService(NotificationManager::class.java).cancel(TranscribeService.notifId(id))
+        route.value = "detail:$id"
+        if (i.getBooleanExtra("share", false)) Store.get(this, id)?.let { shareText(this, it.text) }
+        i.removeExtra("id")
+    }
+}
+
+@Composable
+fun App(route: MutableState<String>) {
+    val r = route.value
+    BackHandler(enabled = r != "home") { route.value = "home" }
+    AnimatedContent(r, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "nav") { cur ->
+        when {
+            cur.startsWith("detail:") -> DetailScreen(cur.removePrefix("detail:").toLong()) { route.value = "home" }
+            cur == "langs" -> LanguagesScreen { route.value = "home" }
+            else -> HomeScreen(onOpen = { route.value = "detail:$it" }, onLangs = { route.value = "langs" })
+        }
+    }
+}
+
+// ---------- home ----------
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun HomeScreen(onOpen: (Long) -> Unit, onLangs: () -> Unit) {
+    val ctx = LocalContext.current
+    val ver by AppState.storeVersion.collectAsState()
+    val items = remember(ver) { Store.all(ctx) }
+    val job by AppState.job.collectAsState()
+    var q by rememberSaveable { mutableStateOf("") }
+    val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+
+    Scaffold(
+        modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
+        topBar = {
+            LargeTopAppBar(
+                title = { Text("התמלולים שלי", fontWeight = FontWeight.Bold) },
+                actions = {
+                    IconButton(onClick = onLangs) { Icon(Icons.Rounded.Translate, "שפות") }
+                },
+                scrollBehavior = scroll,
+            )
+        },
+    ) { pad ->
+        val filtered = items.filter { q.isBlank() || it.text.contains(q, true) || it.name.contains(q, true) }
+        LazyColumn(
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = pad.calculateTopPadding(), bottom = pad.calculateBottomPadding() + 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            job?.let { item(key = "job") { JobCard(it) } }
+            if (items.isEmpty()) {
+                if (job == null) item(key = "empty") { EmptyState() }
+            } else {
+                item(key = "search") {
+                    OutlinedTextField(
+                        value = q, onValueChange = { q = it }, singleLine = true,
+                        placeholder = { Text("חיפוש בתמלולים") },
+                        leadingIcon = { Icon(Icons.Rounded.Search, null) },
+                        trailingIcon = { if (q.isNotEmpty()) IconButton(onClick = { q = "" }) { Icon(Icons.Rounded.Close, "נקה") } },
+                        shape = RoundedCornerShape(28.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                            unfocusedBorderColor = Color.Transparent,
+                        ),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
                 }
-                val date = DateFormat.format("dd/MM HH:mm", e.id)
-                (v.getChildAt(0) as TextView).text = "$date · ${fmtDuration(e.seconds)} · ${e.name}"
-                (v.getChildAt(1) as TextView).text = e.text.replace('\n', ' ')
-                return v
+                items(filtered, key = { it.id }) { e -> EntryCard(e, q) { onOpen(e.id) } }
+                if (filtered.isEmpty()) item { Text("לא נמצאו תוצאות", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp)) }
+            }
+        }
+    }
+}
+
+@Composable
+fun Pill(text: String, icon: ImageVector? = null, container: Color = MaterialTheme.colorScheme.primaryContainer,
+         content: Color = MaterialTheme.colorScheme.onPrimaryContainer) {
+    Surface(shape = CircleShape, color = container, contentColor = content) {
+        Row(Modifier.padding(horizontal = 10.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (icon != null) { Icon(icon, null, Modifier.size(14.dp)); Spacer(Modifier.width(4.dp)) }
+            Text(text, style = MaterialTheme.typography.labelMedium)
+        }
+    }
+}
+
+@Composable
+fun EntryCard(e: Entry, q: String, onClick: () -> Unit) {
+    Card(
+        onClick = onClick,
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(horizontal = 18.dp, vertical = 16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Pill(Languages.name(e.lang))
+                Spacer(Modifier.width(8.dp))
+                Pill(fmtDuration(e.seconds), Icons.Rounded.GraphicEq,
+                    MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.weight(1f))
+                Text(fmtWhen(e.id), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Spacer(Modifier.height(10.dp))
+            Text(highlight(e.text.replace('\n', ' '), q), style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 24.sp, textDirection = TextDirection.Content),
+                maxLines = 3, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+@Composable
+private fun highlight(text: String, q: String) = buildAnnotatedString {
+    if (q.isBlank()) { append(text); return@buildAnnotatedString }
+    val i = text.indexOf(q, ignoreCase = true)
+    // keep the match visible in the 3-line preview
+    val from = if (i > 80) i - 60 else 0
+    val t = (if (from > 0) "…" else "") + text.substring(from)
+    var start = 0
+    while (true) {
+        val k = t.indexOf(q, start, ignoreCase = true)
+        if (k < 0) { append(t.substring(start)); break }
+        append(t.substring(start, k))
+        withStyle(SpanStyle(background = MaterialTheme.colorScheme.secondaryContainer, fontWeight = FontWeight.SemiBold)) { append(t.substring(k, k + q.length)) }
+        start = k + q.length
+    }
+}
+
+@Composable
+fun JobCard(s: JobStatus) {
+    Card(
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(18.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.5.dp)
+                Spacer(Modifier.width(12.dp))
+                Text(s.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            }
+            if (!s.detail.isNullOrBlank()) {
+                Spacer(Modifier.height(8.dp))
+                Text(s.detail, style = MaterialTheme.typography.bodyMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            }
+            Spacer(Modifier.height(12.dp))
+            if (s.progress >= 0) LinearProgressIndicator(progress = { s.progress }, Modifier.fillMaxWidth().clip(CircleShape))
+            else LinearProgressIndicator(Modifier.fillMaxWidth().clip(CircleShape))
+        }
+    }
+}
+
+@Composable
+fun EmptyState() {
+    Column(Modifier.fillMaxWidth().padding(top = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Image(painterResource(R.drawable.ic_logo), null, Modifier.size(104.dp))
+        Spacer(Modifier.height(20.dp))
+        Text("שתפו הקלטה — קבלו טקסט", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(6.dp))
+        Text("השפה מזוהה אוטומטית, והכול רץ על הטלפון בלי לשלוח את ההקלטה לשום מקום.",
+            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
+            modifier = Modifier.padding(horizontal = 24.dp))
+        Spacer(Modifier.height(24.dp))
+        Step(1, Icons.Rounded.Mic, "פותחים הודעה קולית או הקלטה", "וואטסאפ, טלגרם, רשמקול, קובץ וידאו")
+        Step(2, Icons.Rounded.Share, "לוחצים שתף ובוחרים \"תמלל\"", "אפשר גם כמה קבצים ביחד")
+        Step(3, Icons.Rounded.Notifications, "הטקסט מגיע בהתראה", "ונשמר כאן לחיפוש ולשיתוף")
+    }
+}
+
+@Composable
+private fun Step(n: Int, icon: ImageVector, title: String, sub: String) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp).clip(RoundedCornerShape(20.dp))
+        .background(MaterialTheme.colorScheme.surfaceContainerLow).padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(40.dp).clip(CircleShape).background(Brush.linearGradient(listOf(BrandA, BrandB))), contentAlignment = Alignment.Center) {
+            Icon(icon, null, tint = Color.White, modifier = Modifier.size(20.dp))
+        }
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Text("$n", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.outlineVariant, fontWeight = FontWeight.Bold)
+    }
+}
+
+// ---------- detail ----------
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+fun DetailScreen(id: Long, onBack: () -> Unit) {
+    val ctx = LocalContext.current
+    val e = remember(id) { Store.get(ctx, id) }
+    if (e == null) { LaunchedEffect(Unit) { onBack() }; return }
+    var confirm by remember { mutableStateOf(false) }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "חזרה") } },
+                title = { Text(e.name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium) },
+                actions = { IconButton(onClick = { confirm = true }) { Icon(Icons.Rounded.DeleteOutline, "מחק") } },
+            )
+        },
+        bottomBar = {
+            Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
+                Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    FilledTonalButton(onClick = { copyText(ctx, e.text) }, Modifier.weight(1f).height(52.dp)) {
+                        Icon(Icons.Rounded.ContentCopy, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("העתק")
+                    }
+                    Button(onClick = { shareText(ctx, e.text) }, Modifier.weight(1f).height(52.dp)) {
+                        Icon(Icons.Rounded.Share, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("שתף")
+                    }
+                }
+            }
+        },
+    ) { pad ->
+        Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Pill(Languages.name(e.lang), Icons.Rounded.Translate)
+                Pill(fmtDuration(e.seconds), Icons.Rounded.GraphicEq,
+                    MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer)
+                Pill(fmtWhen(e.id), Icons.Rounded.Schedule,
+                    MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Spacer(Modifier.height(16.dp))
+            Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
+                SelectionContainer {
+                    Text(e.text, Modifier.padding(20.dp), style = MaterialTheme.typography.bodyLarge.copy(fontSize = 19.sp, lineHeight = 31.sp, textDirection = TextDirection.Content))
+                }
+            }
+            Spacer(Modifier.height(16.dp))
+        }
+    }
+
+    if (confirm) AlertDialog(
+        onDismissRequest = { confirm = false },
+        icon = { Icon(Icons.Rounded.DeleteOutline, null) },
+        title = { Text("למחוק את התמלול?") },
+        confirmButton = { TextButton(onClick = { Store.delete(ctx, id); confirm = false; onBack() }) { Text("מחק") } },
+        dismissButton = { TextButton(onClick = { confirm = false }) { Text("ביטול") } },
+    )
+}
+
+// ---------- languages ----------
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun LanguagesScreen(onBack: () -> Unit) {
+    val ctx = LocalContext.current
+    val downloads by AppState.downloads.collectAsState()
+    var tick by remember { mutableIntStateOf(0) }
+    val ready = remember(downloads, tick) { Languages.MODELS.associate { it.file to ModelFiles.isReady(ctx, it) } }
+    val models = Languages.MODELS.sortedByDescending { (if (it.bundled) 2 else 0) + (if (ready[it.file] == true) 1 else 0) }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "חזרה") } },
+                title = { Text("שפות", fontWeight = FontWeight.Bold) },
+            )
+        },
+    ) { pad ->
+        LazyColumn(contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = pad.calculateTopPadding(), bottom = pad.calculateBottomPadding() + 24.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            item {
+                Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+                    Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Rounded.AutoAwesome, null)
+                        Spacer(Modifier.width(14.dp))
+                        Text("השפה של כל הקלטה מזוהה אוטומטית (60 שפות). כשצריך שפה שלא הורדה, המודל שלה יורד לבד בפעם הראשונה (כ-30 מ״ב). אפשר גם להוריד מראש.",
+                            style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+            items(models, key = { it.file }) { m ->
+                val p = downloads[m.file]
+                val isReady = ready[m.file] == true
+                ListItem(
+                    modifier = Modifier.clip(RoundedCornerShape(20.dp)),
+                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                    headlineContent = { Text(Languages.modelName(m), fontWeight = FontWeight.Medium) },
+                    supportingContent = {
+                        Text(when {
+                            m.bundled -> "מובנה באפליקציה"
+                            p != null -> "מוריד… %.0f%%".format(p * 100)
+                            isReady -> "מותקן · %.0f מ״ב".format(m.mb)
+                            else -> "%.0f מ״ב".format(m.mb)
+                        })
+                    },
+                    leadingContent = {
+                        Box(Modifier.size(40.dp).clip(CircleShape).background(
+                            if (isReady) Brush.linearGradient(listOf(BrandA, BrandB))
+                            else Brush.linearGradient(listOf(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.colorScheme.surfaceContainerHigh))),
+                            contentAlignment = Alignment.Center) {
+                            Text(m.langs.first { it != "en" || m.langs.size == 1 }.uppercase(), style = MaterialTheme.typography.labelLarge,
+                                color = if (isReady) Color.White else MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold)
+                        }
+                    },
+                    trailingContent = {
+                        when {
+                            m.bundled -> Icon(Icons.Rounded.CheckCircle, null, tint = MaterialTheme.colorScheme.primary)
+                            p != null -> CircularProgressIndicator(progress = { p }, Modifier.size(28.dp), strokeWidth = 3.dp)
+                            isReady -> IconButton(onClick = { ModelFiles.delete(ctx, m); tick++ }) { Icon(Icons.Rounded.DeleteOutline, "מחק") }
+                            else -> FilledTonalIconButton(onClick = { TranscribeService.download(ctx, m.file) }) { Icon(Icons.Rounded.Download, "הורד") }
+                        }
+                    },
+                )
             }
         }
     }
