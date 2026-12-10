@@ -1,18 +1,80 @@
+diff --git a/src/file.rs b/src/file.rs
+index 75f99ec..866d60d 100644
+--- a/src/file.rs
++++ b/src/file.rs
+@@ -173,7 +173,22 @@ impl Transcription<'_> {
+             if let Some(l) = picked {
+                 self.lang = l;
+             }
+-            let tk: Vec<Token> = tk.iter().map(|t| Token { frame: map[(t.frame as usize).min(map.len() - 1)] as u32, ..*t }).collect();
++            let mut tk: Vec<Token> = tk.iter().map(|t| Token { frame: map[(t.frame as usize).min(map.len() - 1)] as u32, ..*t }).collect();
++            // Now and then a long piece's pass hears a stretch of speech as nothing (beam and greedy alike): 3 s of
++            // speech with no words (2 s here). Decode again from where the words stopped, and keep that if it fills the gap.
++            let mut tried: Vec<usize> = Vec::new();
++            for _ in 0..3 {
++                let Some((g0, g1)) = speech_gap(&tk, &self.vf, a, b, 50, &tried) else { break };
++                tried.push(g0);
++                let from = g0 + 1;
++                let (x, map2) = compress(&self.audio[from * FR as usize..b * FR as usize], &self.vf[from..b], from as i64);
++                let (tk2, _) = self.m.full(&x, &[self.lang], self.beam, false);
++                let tk2: Vec<Token> = tk2.iter().map(|t| Token { frame: map2[(t.frame as usize).min(map2.len() - 1)] as u32, ..*t }).collect();
++                if tk2.first().is_some_and(|t| (t.frame as usize) < g1) {
++                    tk.retain(|t| (t.frame as usize) <= g0);
++                    tk.extend(tk2);
++                }
++            }
+             // the left context's own words are dropped
+             let o0 = (self.open0 as i64 * FR) as f64 / SR as f64 - 0.02;
+             let mut ws: Vec<W> = words(&self.m.asr.pieces, &tk, 0.0).into_iter().filter(|w| w.t >= o0).collect();
+@@ -228,3 +243,24 @@ impl Transcription<'_> {
+ fn cut(ws: &[W], j: usize) -> usize {
+     ((ws[j].te + ws[j + 1].t) / 2.0 / 0.04 + 0.5) as usize
+ }
++
++/// The longest stretch of `min` or more speech frames (in a..b, by the VAD flags) with no token: (frame of the token
++/// before it, or a, frame of the token after it, or b), but none starting at a frame in `skip`. `tk` in absolute frames.
++fn speech_gap(tk: &[Token], vf: &[bool], a: usize, b: usize, min: usize, skip: &[usize]) -> Option<(usize, usize)> {
++    let mut edges: Vec<usize> = Vec::with_capacity(tk.len() + 2);
++    edges.push(a);
++    edges.extend(tk.iter().map(|t| (t.frame as usize).clamp(a, b)));
++    edges.push(b);
++    let mut best: Option<(usize, usize, usize)> = None;
++    for w in edges.windows(2) {
++        let (x, y) = (w[0], w[1]);
++        if y <= x + min || skip.contains(&x) {
++            continue;
++        }
++        let speech = vf[x..y].iter().filter(|v| **v).count();
++        if speech >= min && best.is_none_or(|(s, _, _)| speech > s) {
++            best = Some((speech, x, y));
++        }
++    }
++    best.map(|(_, x, y)| (x, y))
++}
 diff --git a/src/model.rs b/src/model.rs
-index 9928948..e0258d9 100644
+index 9928948..c2ea726 100644
 --- a/src/model.rs
 +++ b/src/model.rs
-@@ -2093,7 +2093,12 @@ impl Model {
+@@ -2093,7 +2093,21 @@ impl Model {
          let search = || {
              if beam > 1 {
                  if let Some(dur) = &self.dur {
 -                    return self.beam_tdt(dur, enc, te, lang, beam);
-+                    // TDT beam search can prefer a path that jumps over speech (fewer tokens, fewer penalties):
-+                    // when it writes clearly less than greedy decoding (a few tokens more than 5%), trust greedy.
++                    // TDT beam search can take a path that jumps over speech: a long stretch with no words, where
++                    // greedy decoding has them. Then trust greedy (a gap 2 s longer than greedy's longest).
 +                    let b = self.beam_tdt(dur, enc, te, lang, beam);
 +                    let mut dec = Decoding::new(self, lang);
 +                    let g = self.greedy(enc, te, lang, &mut dec, 0);
-+                    return if g.len() > b.len() + (b.len() / 20).max(4) { g } else { b };
++                    let gap = |t: &[Token]| {
++                        let mut last = 0u32;
++                        let mut most = 0u32;
++                        for k in t {
++                            most = most.max(k.frame.saturating_sub(last));
++                            last = k.frame;
++                        }
++                        most.max((te as u32).saturating_sub(last))
++                    };
++                    return if !g.is_empty() && gap(&b) > gap(&g) + 50 { g } else { b };
                  }
                  let mut hyps = self.start_beam(lang);
                  self.beam_rnnt(enc, te, lang, &mut hyps, 0, beam);

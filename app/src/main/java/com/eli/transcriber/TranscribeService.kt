@@ -190,7 +190,11 @@ class TranscribeService : Service() {
         val name = displayName(uri)
         val id = System.currentTimeMillis()
         val pcmFile = java.io.File(cacheDir, "pcm_$id.raw")
-        try { transcribe(uri, name, id, pcmFile) } finally { pcmFile.delete() }
+        try { transcribe(uri, name, id, pcmFile) } finally {
+            // debug builds keep the decoded audio, to replay it off the phone
+            if (BuildConfig.DEBUG) runCatching { pcmFile.copyTo(java.io.File(getExternalFilesDir(null), "last.raw"), true) }
+            pcmFile.delete()
+        }
     }
 
     private fun transcribe(uri: Uri, name: String, id: Long, pcmFile: java.io.File) {
