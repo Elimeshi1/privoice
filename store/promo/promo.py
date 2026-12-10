@@ -44,6 +44,23 @@ mark{background:#7C6BFF;color:#fff;border-radius:4px;padding:0 2px}
 """
 
 # Earlier messages in the chat, drawn as text-free bubbles so the scene works in every language.
+# Vertical 1080x1920 (Shorts / Reels): captions on top, phone below.
+VCSS = """
+html.vert,html.vert body{width:1080px;height:1920px}
+.vert .ph{inset-inline-end:auto;left:220px;top:640px;width:640px;height:1240px;border-radius:78px;padding:14px}
+.vert .ph .scr{border-radius:66px;--d:1.7px}
+.vert .cap{inset-inline-start:70px;width:940px;top:110px;bottom:auto;height:500px}
+.vert .ci{width:940px;text-align:center}
+.vert .ci .n{margin:0 auto 26px;width:68px;height:68px;font-size:36px}
+.vert .ci h2{font-size:72px}
+.vert .ci p{font-size:38px;margin-top:18px}
+.vert .center h1{font-size:120px}
+.vert .center p{font-size:44px;max-width:900px}
+.vert #priv{padding-top:330px !important}
+.vert #ptitle{font-size:100px !important}
+.vert .shieldx{width:340px;height:340px;font-size:170px}
+.vert .chipc{left:70px;right:70px;top:1200px}
+"""
 def _sk(out, widths, top=10):
     lines = "".join(f'<i style="display:block;height:calc(var(--d)*8);width:{w}%;border-radius:4px;background:{"rgba(255,255,255,.55)" if out else "#4A4756"};margin-top:calc(var(--d)*7)"></i>' for w in widths)
     side = "margin-inline-start:auto;background:#5546D6;border-start-end-radius:calc(var(--d)*4)" if out else "background:#2A2833;border-start-start-radius:calc(var(--d)*4)"
@@ -51,7 +68,7 @@ def _sk(out, widths, top=10):
             f'padding:calc(var(--d)*6) calc(var(--d)*14) calc(var(--d)*13);{side}">{lines}</div>')
 SKEL = _sk(False, [90, 60], 20) + _sk(True, [85, 95, 40]) + _sk(False, [70]) + _sk(True, [55])
 
-def build(lc, S):
+def build(lc, S, vertical=False):
     x0, x1 = lc["samples"][0], lc["samples"][1]
     query = re.sub(r"[^\w֐-׿؀-ۿ]+$", "", x1["text"].split()[0])
     chat = (f'<div class="chat"><div class="hdr">{ic("back", "flip")}<div class="av">{E(lc["chat_name"][:1])}</div>{E(lc["chat_name"])}</div>'
@@ -104,7 +121,9 @@ def build(lc, S):
             f'<h1 id="ptitle" style="font-size:96px;margin-top:60px">{E(sh["s4"])}</h1><p id="psub" style="max-width:1300px">{E(sh["s4sub"])}</p></div>'
             f'<div class="chipc" id="chips">{chips}</div>'
             f'<div class="center" id="end"><div class="lgo" id="elogo">{LOGO}</div><h1>Privoice</h1><p>{E(sh["s1"])} · {E(sh["s1sub"])}</p></div>')
-    return (f'<!DOCTYPE html><html lang="{lc["_bcp"]}" dir="{lc["dir"]}"><head><meta charset="utf-8"><style>{PCSS}</style></head>'
+    data["vertical"] = vertical
+    css = PCSS + (VCSS if vertical else "")
+    return (f'<!DOCTYPE html><html lang="{lc["_bcp"]}" dir="{lc["dir"]}" class="{"vert" if vertical else ""}"><head><meta charset="utf-8"><style>{css}</style></head>'
             f'<body>{body}<script>const D={json.dumps(data, ensure_ascii=False)};{JS}</script></body></html>')
 
 JS = r"""
@@ -127,8 +146,9 @@ const taps=[[6.3,'target'],[8.4,'pv'],[14.0,'nr'],[16.2,'sharebtn']];
 function center(id){const s=$('scr').getBoundingClientRect(),r=$(id).getBoundingClientRect();return[r.left-s.left+r.width/2,r.top-s.top+r.height/2]}
 window.render=function(t){
   // background drift
-  $('b1').style.transform=`translate(${-200+180*Math.sin(t*.35)}px,${-250+120*Math.cos(t*.3)}px)`;
-  $('b2').style.transform=`translate(${1250+160*Math.cos(t*.28)}px,${450+140*Math.sin(t*.33)}px)`;
+  const V=D.vertical;
+  $('b1').style.transform=`translate(${(V?-300:-200)+180*Math.sin(t*.35)}px,${(V?-200:-250)+120*Math.cos(t*.3)}px)`;
+  $('b2').style.transform=`translate(${(V?450:1250)+160*Math.cos(t*.28)}px,${(V?1200:450)+140*Math.sin(t*.33)}px)`;
   // intro
   const io=1-eo(p(t,3.0,3.6));
   st($('ilogo'),cl(p(t,.15,.6))*io,`scale(${bk(p(t,.15,.95))*(1-.15*(1-io))})`);
@@ -189,21 +209,26 @@ window.render=function(t){
 render(0);
 """
 
-def main(locales):
+def main(locales, vertical=False):
     import tempfile
     for code in locales:
         lc = json.load(open(os.path.join(STORE, "locales", code + ".json")))
         lc["_bcp"] = bcp47(lc["app_locale"])
         S = strings(lc["app_locale"])
         tmp = tempfile.mkdtemp(dir=os.environ.get("TMPDIR"))
-        page = os.path.join(tmp, "promo.html"); open(page, "w").write(build(lc, S))
+        page = os.path.join(tmp, "promo.html"); open(page, "w").write(build(lc, S, vertical))
         frames = os.path.join(tmp, "frames"); os.makedirs(frames)
-        subprocess.run(["node", os.path.join(HERE, "capture.mjs"), page, frames, str(FPS), str(SECS)], check=True)
-        out = os.path.join(HERE, f"privoice-promo-{code}.mp4")
+        subprocess.run(["node", os.path.join(HERE, "capture.mjs"), page, frames, str(FPS), str(SECS)]
+                       + (["1080", "1920"] if vertical else []), check=True)
+        # Players without a poster (GitHub, YouTube previews) show frame 0, which is still an empty background:
+        # use the finished title card (t = 2 s) as the first frame.
+        shutil.copy(os.path.join(frames, f"{2 * FPS:05d}.png"), os.path.join(frames, "00000.png"))
+        out = os.path.join(HERE, f"privoice-promo-{code}{'-vertical' if vertical else ''}.mp4")
         subprocess.run(["swift", os.path.join(STORE, "video", "encode.swift"), frames, str(FPS), out], check=True,
                        stderr=subprocess.DEVNULL)
         shutil.rmtree(tmp)
         print("->", out)
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or ["en-US", "iw-IL"])
+    args = [a for a in sys.argv[1:] if a != "--vertical"]
+    main(args or ["en-US", "iw-IL"], vertical="--vertical" in sys.argv)
