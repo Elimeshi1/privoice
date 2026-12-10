@@ -77,7 +77,7 @@ https://apps.elimeshi.top/privoice/privacy
 - חשבון ארגוני חדש עובר ישר ל-Production, בלי 12 בודקים.
 
 ## לפני ההגשה
-- [ ] להפוך את הריפו Elimeshi1/privoice לציבורי (התיאור אומר "קוד פתוח" ו-GPL מחייב את זה).
+- [x] הריפו Elimeshi1/privoice ציבורי (10.12.2026).
 - [ ] לבנות AAB חדש (`./gradlew bundleRelease`) עם תיקון סוגי ה-foreground service, ולהעלות את versionCode אם כבר הועלה AAB קודם.
-- [ ] להקליט את סרטון ה-foreground service ולהעלות ליוטיוב (Unlisted).
-- [ ] לאמת את הדומיין elimeshi.top ב-Search Console (נדרש לחשבון ארגוני).
+- [ ] להעלות את `video/privoice-fgs-demo.mp4` (סרטון הסבר מונפש, 37 שניות) ליוטיוב כ-Unlisted ולהדביק את הקישור בהצהרת ה-foreground service. לבנייה מחדש: `python3 store/video/video.py`.
+- [x] elimeshi.top מאומת ב-Search Console (Domain property, דרך רשומת ה-TXT הקיימת; לא למחוק אותה).
