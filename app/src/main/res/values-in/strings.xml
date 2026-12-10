@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Transkripsi</string>
+    <string name="app_name">Privoice</string>
     <string name="share_label">Transkripsikan</string>
     <string name="ch_progress">Progres transkripsi</string>
     <string name="ch_result">Transkrip selesai</string>

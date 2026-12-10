@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Расшифровка</string>
+    <string name="app_name">Privoice</string>
     <string name="share_label">Расшифровать</string>
     <string name="ch_progress">Ход расшифровки</string>
     <string name="ch_result">Готовые расшифровки</string>

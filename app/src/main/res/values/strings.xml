@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Transcribe</string>
+    <string name="app_name">Privoice</string>
     <string name="share_label">Transcribe</string>
     <string name="ch_progress">Transcription progress</string>
     <string name="ch_result">Finished transcripts</string>

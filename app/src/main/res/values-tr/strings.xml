@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Yazıya Dök</string>
+    <string name="app_name">Privoice</string>
     <string name="share_label">Yazıya dök</string>
     <string name="ch_progress">Dökümün ilerlemesi</string>
     <string name="ch_result">Hazır dökümler</string>

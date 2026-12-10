@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Átírás</string>
+    <string name="app_name">Privoice</string>
     <string name="share_label">Átírás</string>
     <string name="ch_progress">Átírás folyamata</string>
     <string name="ch_result">Kész átiratok</string>

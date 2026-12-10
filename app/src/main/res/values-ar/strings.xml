@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">تفريغ صوتي</string>
+    <string name="app_name">Privoice</string>
     <string name="share_label">تفريغ نصي</string>
     <string name="ch_progress">تقدّم التفريغ</string>
     <string name="ch_result">النصوص الجاهزة</string>

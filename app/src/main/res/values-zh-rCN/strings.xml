@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">语音转文字</string>
+    <string name="app_name">Privoice</string>
     <string name="share_label">转文字</string>
     <string name="ch_progress">转写进度</string>
     <string name="ch_result">已完成的转写</string>

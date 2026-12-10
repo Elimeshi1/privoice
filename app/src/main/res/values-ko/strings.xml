@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">받아쓰기</string>
+    <string name="app_name">Privoice</string>
     <string name="share_label">받아쓰기</string>
     <string name="ch_progress">받아쓰기 진행 상황</string>
     <string name="ch_result">완료된 받아쓰기</string>

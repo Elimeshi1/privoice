@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ट्रांसक्राइब</string>
+    <string name="app_name">Privoice</string>
     <string name="share_label">ट्रांसक्राइब करें</string>
     <string name="ch_progress">ट्रांसक्रिप्शन की प्रगति</string>
     <string name="ch_result">तैयार ट्रांसक्रिप्ट</string>

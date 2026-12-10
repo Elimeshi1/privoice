@@ -8,7 +8,7 @@ android {
     namespace = "com.eli.transcriber"
     compileSdk = 36
     defaultConfig {
-        applicationId = "com.eli.transcriber"
+        applicationId = "com.privoice.app"
         minSdk = 29
         targetSdk = 36
         versionCode = 3
