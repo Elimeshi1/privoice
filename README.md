@@ -13,8 +13,6 @@ https://github.com/user-attachments/assets/ab16d1d0-34d8-4183-b2c2-404404404b93
   <img src="store/screenshots/en-US/4.png" width="22%" alt="Private, 40+ languages">
 </p>
 
-Website and privacy policy: https://apps.elimeshi.top/privoice/ (source in the `elimeshi-top` repo).
-
 ## Layout
 
 | Path | What |
