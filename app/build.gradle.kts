@@ -11,8 +11,8 @@ android {
         applicationId = "com.eli.transcriber"
         minSdk = 29
         targetSdk = 36
-        versionCode = 2
-        versionName = "2.0"
+        versionCode = 3
+        versionName = "3.0"
         ndk { abiFilters += "arm64-v8a" }
     }
     buildTypes {
@@ -24,6 +24,7 @@ android {
         }
     }
     buildFeatures { compose = true }
+    androidResources { generateLocaleConfig = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -39,4 +40,5 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.compose.ui:ui")
+    implementation("androidx.work:work-runtime:2.10.1")
 }

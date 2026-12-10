@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -54,6 +55,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         savedInstanceState?.getString("route")?.let { route.value = it }
         handle(intent)
+        UpdateWorker.schedule(this)
+        Thread { Catalog.refresh(applicationContext) }.start()
         setContent { AppTheme { App(route) } }
     }
 
@@ -101,9 +104,9 @@ fun HomeScreen(onOpen: (Long) -> Unit, onLangs: () -> Unit) {
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
         topBar = {
             LargeTopAppBar(
-                title = { Text("התמלולים שלי", fontWeight = FontWeight.Bold) },
+                title = { Text(stringResource(R.string.home_title), fontWeight = FontWeight.Bold) },
                 actions = {
-                    IconButton(onClick = onLangs) { Icon(Icons.Rounded.Translate, "שפות") }
+                    IconButton(onClick = onLangs) { Icon(Icons.Rounded.Translate, stringResource(R.string.languages)) }
                 },
                 scrollBehavior = scroll,
             )
@@ -121,9 +124,9 @@ fun HomeScreen(onOpen: (Long) -> Unit, onLangs: () -> Unit) {
                 item(key = "search") {
                     OutlinedTextField(
                         value = q, onValueChange = { q = it }, singleLine = true,
-                        placeholder = { Text("חיפוש בתמלולים") },
+                        placeholder = { Text(stringResource(R.string.search_hint)) },
                         leadingIcon = { Icon(Icons.Rounded.Search, null) },
-                        trailingIcon = { if (q.isNotEmpty()) IconButton(onClick = { q = "" }) { Icon(Icons.Rounded.Close, "נקה") } },
+                        trailingIcon = { if (q.isNotEmpty()) IconButton(onClick = { q = "" }) { Icon(Icons.Rounded.Close, stringResource(R.string.clear)) } },
                         shape = RoundedCornerShape(28.dp),
                         colors = OutlinedTextFieldDefaults.colors(
                             unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -134,7 +137,7 @@ fun HomeScreen(onOpen: (Long) -> Unit, onLangs: () -> Unit) {
                     )
                 }
                 items(filtered, key = { it.id }) { e -> EntryCard(e, q) { onOpen(e.id) } }
-                if (filtered.isEmpty()) item { Text("לא נמצאו תוצאות", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp)) }
+                if (filtered.isEmpty()) item { Text(stringResource(R.string.no_results), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp)) }
             }
         }
     }
@@ -161,12 +164,12 @@ fun EntryCard(e: Entry, q: String, onClick: () -> Unit) {
     ) {
         Column(Modifier.padding(horizontal = 18.dp, vertical = 16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Pill(Languages.name(e.lang))
+                Pill(Languages.name(LocalContext.current, e.lang))
                 Spacer(Modifier.width(8.dp))
                 Pill(fmtDuration(e.seconds), Icons.Rounded.GraphicEq,
                     MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.weight(1f))
-                Text(fmtWhen(e.id), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(fmtWhen(LocalContext.current, e.id), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Spacer(Modifier.height(10.dp))
             Text(highlight(e.text.replace('\n', ' '), q), style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 24.sp, textDirection = TextDirection.Content),
@@ -221,15 +224,15 @@ fun EmptyState() {
     Column(Modifier.fillMaxWidth().padding(top = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Image(painterResource(R.drawable.ic_logo), null, Modifier.size(104.dp))
         Spacer(Modifier.height(20.dp))
-        Text("שתפו הקלטה — קבלו טקסט", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        Text(stringResource(R.string.empty_title), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         Spacer(Modifier.height(6.dp))
-        Text("השפה מזוהה אוטומטית, והכול רץ על הטלפון בלי לשלוח את ההקלטה לשום מקום.",
+        Text(stringResource(R.string.empty_sub),
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
             modifier = Modifier.padding(horizontal = 24.dp))
         Spacer(Modifier.height(24.dp))
-        Step(1, Icons.Rounded.Mic, "פותחים הודעה קולית או הקלטה", "וואטסאפ, טלגרם, רשמקול, קובץ וידאו")
-        Step(2, Icons.Rounded.Share, "לוחצים שתף ובוחרים \"תמלל\"", "אפשר גם כמה קבצים ביחד")
-        Step(3, Icons.Rounded.Notifications, "הטקסט מגיע בהתראה", "ונשמר כאן לחיפוש ולשיתוף")
+        Step(1, Icons.Rounded.Mic, stringResource(R.string.step1_title), stringResource(R.string.step1_sub))
+        Step(2, Icons.Rounded.Share, stringResource(R.string.step2_title), stringResource(R.string.step2_sub))
+        Step(3, Icons.Rounded.Notifications, stringResource(R.string.step3_title), stringResource(R.string.step3_sub))
     }
 }
 
@@ -262,9 +265,9 @@ fun DetailScreen(id: Long, onBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "חזרה") } },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back)) } },
                 title = { Text(e.name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium) },
-                actions = { IconButton(onClick = { confirm = true }) { Icon(Icons.Rounded.DeleteOutline, "מחק") } },
+                actions = { IconButton(onClick = { confirm = true }) { Icon(Icons.Rounded.DeleteOutline, stringResource(R.string.delete)) } },
             )
         },
         bottomBar = {
@@ -272,10 +275,10 @@ fun DetailScreen(id: Long, onBack: () -> Unit) {
                 Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     FilledTonalButton(onClick = { copyText(ctx, e.text) }, Modifier.weight(1f).height(52.dp)) {
-                        Icon(Icons.Rounded.ContentCopy, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("העתק")
+                        Icon(Icons.Rounded.ContentCopy, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.copy))
                     }
                     Button(onClick = { shareText(ctx, e.text) }, Modifier.weight(1f).height(52.dp)) {
-                        Icon(Icons.Rounded.Share, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("שתף")
+                        Icon(Icons.Rounded.Share, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.share))
                     }
                 }
             }
@@ -283,10 +286,10 @@ fun DetailScreen(id: Long, onBack: () -> Unit) {
     ) { pad ->
         Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp)) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Pill(Languages.name(e.lang), Icons.Rounded.Translate)
+                Pill(Languages.name(ctx, e.lang), Icons.Rounded.Translate)
                 Pill(fmtDuration(e.seconds), Icons.Rounded.GraphicEq,
                     MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer)
-                Pill(fmtWhen(e.id), Icons.Rounded.Schedule,
+                Pill(fmtWhen(ctx, e.id), Icons.Rounded.Schedule,
                     MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Spacer(Modifier.height(16.dp))
@@ -302,9 +305,9 @@ fun DetailScreen(id: Long, onBack: () -> Unit) {
     if (confirm) AlertDialog(
         onDismissRequest = { confirm = false },
         icon = { Icon(Icons.Rounded.DeleteOutline, null) },
-        title = { Text("למחוק את התמלול?") },
-        confirmButton = { TextButton(onClick = { Store.delete(ctx, id); confirm = false; onBack() }) { Text("מחק") } },
-        dismissButton = { TextButton(onClick = { confirm = false }) { Text("ביטול") } },
+        title = { Text(stringResource(R.string.delete_question)) },
+        confirmButton = { TextButton(onClick = { Store.delete(ctx, id); confirm = false; onBack() }) { Text(stringResource(R.string.delete)) } },
+        dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel)) } },
     )
 }
 
@@ -315,15 +318,20 @@ fun DetailScreen(id: Long, onBack: () -> Unit) {
 fun LanguagesScreen(onBack: () -> Unit) {
     val ctx = LocalContext.current
     val downloads by AppState.downloads.collectAsState()
+    val catVer by AppState.catalogVersion.collectAsState()
+    val modelsVer by AppState.modelsVersion.collectAsState()
     var tick by remember { mutableIntStateOf(0) }
-    val ready = remember(downloads, tick) { Languages.MODELS.associate { it.file to ModelFiles.isReady(ctx, it) } }
-    val models = Languages.MODELS.sortedByDescending { (if (it.bundled) 2 else 0) + (if (ready[it.file] == true) 1 else 0) }
+    // a fresh look at the project's list each time the screen opens (at most hourly)
+    LaunchedEffect(Unit) { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { Catalog.refresh(ctx, maxAgeMs = 3600_000L) } }
+    val models = remember(catVer, modelsVer, downloads.keys, tick) {
+        Catalog.models(ctx).sortedWith(compareByDescending<AsrModel> { ModelStore.isInstalled(ctx, it) }.thenBy { Languages.modelName(ctx, it) })
+    }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "חזרה") } },
-                title = { Text("שפות", fontWeight = FontWeight.Bold) },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back)) } },
+                title = { Text(stringResource(R.string.languages), fontWeight = FontWeight.Bold) },
             )
         },
     ) { pad ->
@@ -334,41 +342,44 @@ fun LanguagesScreen(onBack: () -> Unit) {
                     Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Rounded.AutoAwesome, null)
                         Spacer(Modifier.width(14.dp))
-                        Text("השפה של כל הקלטה מזוהה אוטומטית (60 שפות). כשצריך שפה שלא הורדה, המודל שלה יורד לבד בפעם הראשונה (כ-30 מ״ב). אפשר גם להוריד מראש.",
-                            style = MaterialTheme.typography.bodyMedium)
+                        Text(stringResource(R.string.langs_info), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             }
             items(models, key = { it.file }) { m ->
                 val p = downloads[m.file]
-                val isReady = ready[m.file] == true
+                val installed = ModelStore.isInstalled(ctx, m)
+                val update = ModelStore.hasUpdate(ctx, m)
+                val incompatible = ModelStore.isIncompatible(ctx, m.file, m.sha)
                 ListItem(
                     modifier = Modifier.clip(RoundedCornerShape(20.dp)),
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-                    headlineContent = { Text(Languages.modelName(m), fontWeight = FontWeight.Medium) },
+                    headlineContent = { Text(Languages.modelName(ctx, m), fontWeight = FontWeight.Medium) },
                     supportingContent = {
                         Text(when {
-                            m.bundled -> "מובנה באפליקציה"
-                            p != null -> "מוריד… %.0f%%".format(p * 100)
-                            isReady -> "מותקן · %.0f מ״ב".format(m.mb)
-                            else -> "%.0f מ״ב".format(m.mb)
+                            p != null -> stringResource(R.string.downloading_pct, (p * 100).toInt())
+                            incompatible -> stringResource(R.string.needs_app_update)
+                            update -> stringResource(R.string.update_available)
+                            installed -> stringResource(R.string.installed_size, stringResource(R.string.size_mb, m.mb))
+                            else -> stringResource(R.string.size_mb, m.mb)
                         })
                     },
                     leadingContent = {
                         Box(Modifier.size(40.dp).clip(CircleShape).background(
-                            if (isReady) Brush.linearGradient(listOf(BrandA, BrandB))
+                            if (installed) Brush.linearGradient(listOf(BrandA, BrandB))
                             else Brush.linearGradient(listOf(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.colorScheme.surfaceContainerHigh))),
                             contentAlignment = Alignment.Center) {
                             Text(m.langs.first { it != "en" || m.langs.size == 1 }.uppercase(), style = MaterialTheme.typography.labelLarge,
-                                color = if (isReady) Color.White else MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold)
+                                color = if (installed) Color.White else MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold)
                         }
                     },
                     trailingContent = {
                         when {
-                            m.bundled -> Icon(Icons.Rounded.CheckCircle, null, tint = MaterialTheme.colorScheme.primary)
                             p != null -> CircularProgressIndicator(progress = { p }, Modifier.size(28.dp), strokeWidth = 3.dp)
-                            isReady -> IconButton(onClick = { ModelFiles.delete(ctx, m); tick++ }) { Icon(Icons.Rounded.DeleteOutline, "מחק") }
-                            else -> FilledTonalIconButton(onClick = { TranscribeService.download(ctx, m.file) }) { Icon(Icons.Rounded.Download, "הורד") }
+                            incompatible -> Icon(Icons.Rounded.ErrorOutline, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            update -> FilledTonalIconButton(onClick = { TranscribeService.download(ctx, m.file) }) { Icon(Icons.Rounded.Update, stringResource(R.string.update_available)) }
+                            installed -> IconButton(onClick = { ModelStore.delete(ctx, m); tick++ }) { Icon(Icons.Rounded.DeleteOutline, stringResource(R.string.delete)) }
+                            else -> FilledTonalIconButton(onClick = { TranscribeService.download(ctx, m.file) }) { Icon(Icons.Rounded.Download, stringResource(R.string.download)) }
                         }
                     },
                 )

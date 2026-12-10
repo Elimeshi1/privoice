@@ -37,6 +37,8 @@ class TranscribeService : Service() {
         @Volatile private var lid = 0L
         @Volatile private var asr = 0L
         @Volatile private var asrFile: String? = null
+        @Volatile private var asrSha: String? = null
+        @Volatile private var lidSha: String? = null
 
         fun notifId(id: Long) = (id and 0x7fffffff).toInt()
 
@@ -53,15 +55,16 @@ class TranscribeService : Service() {
     override fun onCreate() {
         super.onCreate()
         nm = getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(NotificationChannel(CH_PROGRESS, "התקדמות תמלול", NotificationManager.IMPORTANCE_LOW))
-        nm.createNotificationChannel(NotificationChannel(CH_RESULT, "תמלולים מוכנים", NotificationManager.IMPORTANCE_HIGH))
+        nm.createNotificationChannel(NotificationChannel(CH_PROGRESS, getString(R.string.ch_progress), NotificationManager.IMPORTANCE_LOW))
+        nm.createNotificationChannel(NotificationChannel(CH_RESULT, getString(R.string.ch_result), NotificationManager.IMPORTANCE_HIGH))
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         lastStartId = startId
-        startFg(progressNotif(JobStatus("ממתין…")))
+        startFg(progressNotif(JobStatus(getString(R.string.waiting))))
+        UpdateWorker.schedule(this)
         if (intent?.action == ACTION_DOWNLOAD) {
-            val m = Languages.model(intent.getStringExtra("file") ?: return START_NOT_STICKY)
+            val m = Catalog.model(this, intent.getStringExtra("file") ?: return START_NOT_STICKY) ?: return START_NOT_STICKY
             run(downloader) { fetch(m) }
             return START_NOT_STICKY
         }
@@ -122,57 +125,75 @@ class TranscribeService : Service() {
         contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
             if (it.moveToFirst()) it.getString(0) else null
         }
-    } catch (_: Exception) { null } ?: (uri.lastPathSegment ?: "הקלטה")
+    } catch (_: Exception) { null } ?: (uri.lastPathSegment ?: getString(R.string.untitled))
 
     private fun asset(name: String) = assets.open(name).use { it.readBytes() }
 
     private fun fetch(m: AsrModel) {
-        val name = Languages.modelName(m)
+        val name = Languages.modelName(this, m)
+        val item = Catalog.item(this, m.file + ".gz") ?: return
         try {
-            ModelFiles.download(this, m) { p ->
+            ModelStore.download(this, m.file, item, Updates.validModel(this)) { p ->
                 AppState.downloads.value = AppState.downloads.value + (m.file to p)
-                status(JobStatus("מוריד מודל · $name", "%.0f מ״ב".format(m.mb), p), force = false)
+                status(JobStatus(getString(R.string.downloading_model, name), getString(R.string.size_mb, m.mb), p), force = false)
             }
-        } finally { AppState.downloads.value = AppState.downloads.value - m.file }
+        } finally {
+            AppState.downloads.value = AppState.downloads.value - m.file
+            AppState.modelsVersion.value++
+        }
     }
 
     private fun ensureAsr(m: AsrModel) {
-        if (asrFile == m.file && asr != 0L) return
-        status(JobStatus("טוען מודל · ${Languages.modelName(m)}"))
+        if (asrFile == m.file && asr != 0L && asrSha == ModelStore.installedSha(this, m.file)) return
+        status(JobStatus(getString(R.string.loading_model, Languages.modelName(this, m))))
         if (asr != 0L) { Native.free(asr); asr = 0L; asrFile = null }
         val v = vad ?: asset("silero_vad.onnx").also { vad = it }
         val p = para ?: asset("tinypar.tpar").also { para = it }
-        asr = Native.load(ModelFiles.bytes(this, m), v, p)
-        check(asr != 0L) { "טעינת המודל נכשלה" }
+        asr = Native.load(ModelStore.bytes(this, m.file), v, p)
+        check(asr != 0L) { getString(R.string.model_load_failed) }
         asrFile = m.file
+        asrSha = ModelStore.installedSha(this, m.file)
+    }
+
+    private fun ensureLid() {
+        val sha = ModelStore.installedSha(this, "tinylid.bin")
+        if (lid != 0L && lidSha == sha) return
+        if (lid != 0L) Native.lidFree(lid)
+        lid = Native.lidLoad(ModelStore.bytes(this, "tinylid.bin"))
+        lidSha = sha
     }
 
     private fun process(uri: Uri) {
         val name = displayName(uri)
         val id = System.currentTimeMillis()
 
-        status(JobStatus("מפענח שמע", name, 0f))
-        val audio = AudioDecoder.decode(this, uri) { p -> status(JobStatus("מפענח שמע", name, p), force = false) }
+        status(JobStatus(getString(R.string.decoding), name, 0f))
+        val audio = AudioDecoder.decode(this, uri) { p -> status(JobStatus(getString(R.string.decoding), name, p), force = false) }
         val dur = fmtDuration(audio.seconds)
 
-        status(JobStatus("מזהה שפה · $dur", name))
-        if (lid == 0L) lid = Native.lidLoad(asset("tinylid.bin"))
+        status(JobStatus(getString(R.string.detecting, dur), name))
+        ensureLid()
         val top = Languages.parse(Native.lidDetect(lid, audio.pcm, LID_SECONDS))
         Log.i(TAG, "lid: $top")
-        val choice = Languages.choose(top)
+        val choice = try { Languages.choose(this, top) } catch (e: Languages.Unsupported) {
+            // maybe the project added it since the last check
+            if (Catalog.refresh(this, maxAgeMs = 3600_000L)) Languages.choose(this, top) else throw e
+        }
 
-        if (!ModelFiles.isReady(this, choice.model)) {
+        if (!ModelStore.isInstalled(this, choice.model)) {
             pending.incrementAndGet()  // keep the service alive while the download runs on this thread
             try { fetch(choice.model) } finally { pending.decrementAndGet() }
         }
         ensureAsr(choice.model)
+        val langs = Languages.resolve(choice.langs, Native.langs(asr).orEmpty().split(',').filter { it.isNotEmpty() })
 
-        val label = Languages.name(choice.langs.firstOrNull() ?: "he")
-        status(JobStatus("מתמלל · $label · $dur", name))
+        val label = Languages.name(this, choice.langs.firstOrNull() ?: choice.model.langs.first())
+        val title = getString(R.string.transcribing, label, dur)
+        status(JobStatus(title, name))
         val t0 = SystemClock.elapsedRealtime()
-        val job = Native.fileNew(asr, audio.pcm, choice.langs.joinToString(","), BEAM)
+        val job = Native.fileNew(asr, audio.pcm, langs.joinToString(","), BEAM)
         val sb = StringBuilder()
-        var lang = choice.langs.firstOrNull() ?: "he"
+        var lang = langs.firstOrNull() ?: choice.model.langs.first()
         try {
             while (true) {
                 val piece = Native.fileNext(job) ?: break
@@ -180,15 +201,15 @@ class TranscribeService : Service() {
                 if (sb.isNotEmpty() && !piece.startsWith("\n") && !sb.endsWith("\n")) sb.append(' ')
                 sb.append(piece)
                 val tail = if (sb.length > 300) "…" + sb.takeLast(300) else sb.toString()
-                status(JobStatus("מתמלל · $label · $dur", tail.trim(), Native.fileProgress(job)), force = false)
+                status(JobStatus(title, tail.trim(), Native.fileProgress(job)), force = false)
             }
             Native.fileLang(job)?.let { lang = it }
         } finally { Native.fileFree(job) }
         Log.i(TAG, "transcribed ${audio.seconds}s in ${(SystemClock.elapsedRealtime() - t0) / 1000f}s ($lang)")
 
-        val text = sb.toString().trim().ifEmpty { "(לא זוהה דיבור)" }
+        val text = sb.toString().trim().ifEmpty { getString(R.string.no_speech) }
         Store.save(this, Entry(id, name, audio.seconds, text, lang))
-        postResult(id, "${Languages.name(lang)} · $dur", text)
+        postResult(id, "${Languages.name(this, lang)} · $dur", text)
     }
 
     private fun postResult(id: Long, meta: String, text: String) {
@@ -200,17 +221,17 @@ class TranscribeService : Service() {
         val share = PendingIntent.getActivity(this, nid + 1, openIntent(true), flags)
         val copy = PendingIntent.getBroadcast(this, nid, Intent(this, CopyReceiver::class.java).putExtra("id", id), flags)
         val icon = Icon.createWithResource(this, R.drawable.ic_notif)
-        val shown = if (text.length > MAX_NOTIF_CHARS) text.take(MAX_NOTIF_CHARS) + "…\n(הטקסט המלא — לחצו לפתיחה)" else text
+        val shown = if (text.length > MAX_NOTIF_CHARS) text.take(MAX_NOTIF_CHARS) + "…\n" + getString(R.string.full_text_hint) else text
         val n = Notification.Builder(this, CH_RESULT)
             .setSmallIcon(R.drawable.ic_notif)
             .setColor(getColor(R.color.brand))
-            .setContentTitle("תמלול · $meta")
+            .setContentTitle(getString(R.string.result_title, meta))
             .setContentText(text.lineSequence().first())
             .setStyle(Notification.BigTextStyle().bigText(shown))
             .setContentIntent(open)
             .setAutoCancel(true)
-            .addAction(Notification.Action.Builder(icon, "העתק", copy).build())
-            .addAction(Notification.Action.Builder(icon, "שתף", share).build())
+            .addAction(Notification.Action.Builder(icon, getString(R.string.copy), copy).build())
+            .addAction(Notification.Action.Builder(icon, getString(R.string.share), share).build())
             .build()
         nm.notify(nid, n)
     }
@@ -220,8 +241,12 @@ class TranscribeService : Service() {
         val n = Notification.Builder(this, CH_RESULT)
             .setSmallIcon(R.drawable.ic_notif)
             .setColor(getColor(R.color.brand))
-            .setContentTitle(if (t is Languages.Unsupported) "שפה לא נתמכת" else "התמלול נכשל")
-            .setContentText(t.message ?: t.javaClass.simpleName)
+            .setContentTitle(getString(if (t is Languages.Unsupported) R.string.unsupported_title else R.string.failed))
+            .setContentText(when (t) {
+                is Languages.Unsupported -> getString(R.string.unsupported_text, Languages.name(this, t.lang))
+                is ModelStore.Incompatible -> getString(R.string.needs_app_update)
+                else -> t.message ?: t.javaClass.simpleName
+            })
             .setAutoCancel(true)
             .build()
         nm.notify(notifId(System.currentTimeMillis()), n)

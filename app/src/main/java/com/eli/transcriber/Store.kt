@@ -38,15 +38,15 @@ fun fmtDuration(s: Float): String {
     return if (t >= 3600) "%d:%02d:%02d".format(t / 3600, t / 60 % 60, t % 60) else "%d:%02d".format(t / 60, t % 60)
 }
 
-fun fmtWhen(ms: Long): String {
-    val c = Calendar.getInstance().apply { timeInMillis = ms }
-    val now = Calendar.getInstance()
-    val time = "%02d:%02d".format(c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE))
-    val days = ((now.apply { set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0) }
-        .timeInMillis - c.timeInMillis) / 86_400_000L) + 1
+fun fmtWhen(ctx: Context, ms: Long): String {
+    val time = android.text.format.DateFormat.getTimeFormat(ctx).format(java.util.Date(ms))
+    val midnight = Calendar.getInstance().apply {
+        set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+    }.timeInMillis
     return when {
-        ms >= now.timeInMillis -> "היום $time"
-        days <= 1 -> "אתמול $time"
-        else -> "%d/%d · %s".format(c.get(Calendar.DAY_OF_MONTH), c.get(Calendar.MONTH) + 1, time)
+        ms >= midnight -> ctx.getString(R.string.today_at, time)
+        ms >= midnight - 86_400_000L -> ctx.getString(R.string.yesterday_at, time)
+        else -> android.text.format.DateUtils.formatDateTime(ctx, ms,
+            android.text.format.DateUtils.FORMAT_SHOW_DATE or android.text.format.DateUtils.FORMAT_ABBREV_MONTH) + " · " + time
     }
 }

@@ -22,7 +22,7 @@ class ShareActivity : Activity() {
             Intent.ACTION_SEND_MULTIPLE -> intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java) ?: emptyList()
             else -> emptyList()
         }.ifEmpty { intent?.clipData?.let { c -> (0 until c.itemCount).mapNotNull { c.getItemAt(it).uri } } ?: emptyList() }
-        if (uris.isEmpty()) { Toast.makeText(this, "לא התקבל קובץ שמע", Toast.LENGTH_SHORT).show(); finish(); return }
+        if (uris.isEmpty()) { Toast.makeText(this, getString(R.string.no_audio_received), Toast.LENGTH_SHORT).show(); finish(); return }
         if (Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
@@ -37,7 +37,7 @@ class ShareActivity : Activity() {
     }
 
     private fun go() {
-        Toast.makeText(this, if (uris.size > 1) "מתמלל ${uris.size} קבצים…" else "מתמלל…", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, if (uris.size > 1) getString(R.string.transcribing_n, uris.size) else getString(R.string.transcribing_one), Toast.LENGTH_SHORT).show()
         try {
             startForegroundService(intentFor(uris, grant = true))
             finish()
@@ -54,7 +54,7 @@ class ShareActivity : Activity() {
                 }
                 runOnUiThread {
                     if (copies.isNotEmpty()) startForegroundService(intentFor(copies, grant = false))
-                    else Toast.makeText(this, "אין הרשאה לקרוא את הקובץ", Toast.LENGTH_LONG).show()
+                    else Toast.makeText(this, getString(R.string.no_read_permission), Toast.LENGTH_LONG).show()
                     finish()
                 }
             }.start()

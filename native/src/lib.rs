@@ -121,11 +121,18 @@ unsafe extern "C" {
     fn lid_count(l: *mut core::ffi::c_void) -> i32;
     fn lid_lang(l: *mut core::ffi::c_void, i: i32, out: *mut u8);
     fn lid_predict(l: *mut core::ffi::c_void, x: *const f32, n: usize, out: *mut f32) -> i32;
+    fn lid_destroy(l: *mut core::ffi::c_void);
 }
 
 pub struct Lid {
     h: *mut core::ffi::c_void,
     pub langs: Vec<String>,
+}
+
+impl Drop for Lid {
+    fn drop(&mut self) {
+        unsafe { lid_destroy(self.h) }
+    }
 }
 
 impl Lid {
@@ -250,4 +257,21 @@ pub extern "system" fn Java_com_eli_transcriber_Native_fileLang<'l>(env: JNIEnv<
     }
     let j = unsafe { &*(job as *const Job) };
     env.new_string(j.t.lang()).map(|x| x.into_raw()).unwrap_or(std::ptr::null_mut())
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_eli_transcriber_Native_lidFree<'l>(_: JNIEnv<'l>, _: JClass<'l>, lid: jlong) {
+    if lid != 0 {
+        drop(unsafe { Box::from_raw(lid as *mut Lid) });
+    }
+}
+
+/// The model's language codes, comma-separated.
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_eli_transcriber_Native_langs<'l>(env: JNIEnv<'l>, _: JClass<'l>, models: jlong) -> jstring {
+    if models == 0 {
+        return std::ptr::null_mut();
+    }
+    let m = unsafe { &*(models as *const Models) };
+    env.new_string(m.langs().join(",")).map(|x| x.into_raw()).unwrap_or(std::ptr::null_mut())
 }

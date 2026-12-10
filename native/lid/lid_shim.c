@@ -44,3 +44,11 @@ int lid_predict(void *p, const float *x, size_t n, float *out) {
     w2c_tinylid_tinylid_dealloc(&l->inst, o, (u32)(l->n * 4));
     return rc;
 }
+
+void lid_destroy(void *p) {
+    Lid *l = p;
+    if (!l) return;
+    w2c_tinylid_tinylid_free(&l->inst, l->h);
+    wasm2c_tinylid_free(&l->inst);
+    free(l);
+}

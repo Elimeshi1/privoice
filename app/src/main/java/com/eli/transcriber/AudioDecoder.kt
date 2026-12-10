@@ -26,7 +26,7 @@ object AudioDecoder {
         for (i in 0 until ex.trackCount) {
             if (ex.getTrackFormat(i).getString(MediaFormat.KEY_MIME)?.startsWith("audio/") == true) { track = i; break }
         }
-        require(track >= 0) { "אין ערוץ שמע בקובץ" }
+        require(track >= 0) { ctx.getString(R.string.no_audio_track) }
         ex.selectTrack(track)
         val fmt = ex.getTrackFormat(track)
         val mime = fmt.getString(MediaFormat.KEY_MIME)!!

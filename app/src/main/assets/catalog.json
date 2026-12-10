@@ -1,0 +1,134 @@
+[
+{
+"name": "ar.tzf.gz",
+"size": 31288207,
+"sha": "e5b5af55e1ffcb6a8810ac80c3f84070c519e02d",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/ar.tzf.gz"
+},
+{
+"name": "bg-sr-hr-bs-sl-mk.tzf.gz",
+"size": 36792926,
+"sha": "b9ac452fb4267758da0232cb4420d6fa2fa7e804",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/bg-sr-hr-bs-sl-mk.tzf.gz"
+},
+{
+"name": "en-es-it-pt.tzf.gz",
+"size": 32201841,
+"sha": "fa7fd4dd5521159511303a93b307cef17dfbd7b7",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/en-es-it-pt.tzf.gz"
+},
+{
+"name": "en-fa.tzf.gz",
+"size": 30111631,
+"sha": "7e05ada18689b74815f301c02157c898bbd855a5",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/en-fa.tzf.gz"
+},
+{
+"name": "en-km.tzf.gz",
+"size": 30127841,
+"sha": "d27d2c9df9ecf6fdb60a7a4f5a08e22a402c2264",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/en-km.tzf.gz"
+},
+{
+"name": "en-ru-uk.tzf.gz",
+"size": 33400935,
+"sha": "b3c9fc7d8f0270eaeae847dfb85d43e81450308f",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/en-ru-uk.tzf.gz"
+},
+{
+"name": "fr-de.tzf.gz",
+"size": 32274593,
+"sha": "12ade73014b8d33d2b7b12fa23b8e8fd5e9180e0",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/fr-de.tzf.gz"
+},
+{
+"name": "he.tzf.gz",
+"size": 37799563,
+"sha": "31950e1a4d12af7f8964f91aefaf7d0b8449eb45",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/he.tzf.gz"
+},
+{
+"name": "hi-mr-ur.tzf.gz",
+"size": 31845599,
+"sha": "27176a4e7ca0cb5f1b4fe709a5c60c257c372aeb",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/hi-mr-ur.tzf.gz"
+},
+{
+"name": "id-ms.tzf.gz",
+"size": 31307751,
+"sha": "e62b09365ba24bfeb475a8704dd6c37104669bf6",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/id-ms.tzf.gz"
+},
+{
+"name": "ja.tzf.gz",
+"size": 38764152,
+"sha": "72c82e4d2acc91d8a00adabec8f50d2e7c1266e4",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/ja.tzf.gz"
+},
+{
+"name": "kk-ky.tzf.gz",
+"size": 37758501,
+"sha": "1bcc6bbefe2debc11a58a68a6f63859787155c51",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/kk-ky.tzf.gz"
+},
+{
+"name": "ko.tzf.gz",
+"size": 37771646,
+"sha": "f9bdfb76ffc02fc10a2ae16b1b759f62f5679b08",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/ko.tzf.gz"
+},
+{
+"name": "nl-sv-no-da-is-af.tzf.gz",
+"size": 38278216,
+"sha": "3899856af968762647f00c6d296a93497e87b93b",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/nl-sv-no-da-is-af.tzf.gz"
+},
+{
+"name": "pl-cs-sk.tzf.gz",
+"size": 31813790,
+"sha": "793fdfaa21522e330f0e2d62b8bd8154be4d40df",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/pl-cs-sk.tzf.gz"
+},
+{
+"name": "silero_vad.onnx.gz",
+"size": 1936861,
+"sha": "a7c248644718ed29544de783889463a292995045",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/silero_vad.onnx.gz"
+},
+{
+"name": "tinylid.bin.gz",
+"size": 3873157,
+"sha": "bd9fb15e1a00b41bc23e5e8994e2f63b3ab2c83a",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/tinylid.bin.gz"
+},
+{
+"name": "tinypar.tpar.gz",
+"size": 714848,
+"sha": "32979b5bb15f2d83da7d5de3a78cd2c402d41011",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/tinypar.tpar.gz"
+},
+{
+"name": "tr-az.tzf.gz",
+"size": 31313514,
+"sha": "1aaa2c366bd33dc6d269f126d5704a2b4aecc2c7",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/tr-az.tzf.gz"
+},
+{
+"name": "uz.tzf.gz",
+"size": 34192850,
+"sha": "c401f86636f691edb358866ac1deafed68cc812f",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/uz.tzf.gz"
+},
+{
+"name": "vi.tzf.gz",
+"size": 36794081,
+"sha": "eeb9ddeb0ea627bf6e808eb1381d3c5a2d6fd790",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/vi.tzf.gz"
+},
+{
+"name": "zh.tzf.gz",
+"size": 37248441,
+"sha": "ba43ae0609a817720c61a403bf7f7dd3039740b4",
+"url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/zh.tzf.gz"
+}
+]
