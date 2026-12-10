@@ -1,0 +1,25 @@
+{
+  "play_locale": "en-US",
+  "app_locale": "",
+  "dir": "ltr",
+  "speech_supported": true,
+  "title": "Privoice: Voice to Text",
+  "short": "Turn voice messages and recordings into text, privately on your phone.",
+  "full": "Privoice turns voice messages, recordings and videos into text, right on your phone. No account, no cloud, no uploads.\n\nHOW IT WORKS\n• Open a voice message in your messaging app, a recording, or a video\n• Tap Share and choose Privoice\n• The text arrives as a notification within seconds. Tap to copy or share it\n\nWHY PRIVOICE\n• Private by design: your audio is processed on your device and never leaves it\n• The language is detected automatically, more than 40 languages\n• Fast: a minute of audio takes a few seconds on a recent phone\n• Long recordings and videos, even hours long\n• All your transcripts are saved on your phone, with search\n• Export subtitles (SRT, WebVTT) with timestamps\n• Share several files at once\n• Free, no ads, no tracking, open source (GPL-3.0)\n\nLANGUAGES\nEnglish, Spanish, Portuguese, Italian, French, German, Dutch, Swedish, Norwegian, Danish, Icelandic, Afrikaans, Russian, Ukrainian, Polish, Czech, Slovak, Bulgarian, Serbian, Croatian, Bosnian, Slovenian, Macedonian, Turkish, Azerbaijani, Arabic, Hebrew, Persian, Hindi, Marathi, Urdu, Indonesian, Malay, Vietnamese, Khmer, Chinese, Japanese, Korean, Kazakh, Kyrgyz and Uzbek.\n\nThe model for a language (about 35 MB) is downloaded once, the first time you need it. After that, transcription works offline.\n\nPrivacy policy: https://apps.elimeshi.top/privoice/privacy\nSupport: support@elimeshi.top",
+  "shots": {
+    "s1": "Voice messages to text",
+    "s1sub": "Right on your phone",
+    "s2": "Share it, get the text",
+    "s2sub": "In seconds, as a notification",
+    "s3": "Copy, share, subtitles",
+    "s3sub": "Every transcript is saved and searchable",
+    "s4": "100% private",
+    "s4sub": "Your recordings never leave your phone. 40+ languages, detected automatically."
+  },
+  "samples": [
+    {"lang": "en", "dur": "0:12", "text": "Hi, it's Dana. Quick update on the kitchen renovation. The contractor can start on Monday at 8. He needs the deposit by Friday, and we still have to choose the tiles. Can you call me back when you get a chance?"},
+    {"lang": "en", "dur": "0:11", "text": "Reminder for tomorrow's team meeting. We'll review the launch plan, go over the budget for the next quarter and decide who presents at the conference in March."},
+    {"lang": "es", "dur": "0:09", "text": "Hola, ya salí del trabajo. Llego en veinte minutos, ¿necesitas que compre algo para la cena?"}
+  ],
+  "chat_name": "Dana"
+}

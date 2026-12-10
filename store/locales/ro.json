@@ -1,0 +1,37 @@
+{
+  "play_locale": "ro",
+  "app_locale": "ro",
+  "dir": "ltr",
+  "speech_supported": false,
+  "title": "Privoice: Voce în text",
+  "short": "Transformă mesajele vocale și înregistrările în text, privat, pe telefon.",
+  "full": "Privoice transformă mesajele vocale, înregistrările și videoclipurile în text, direct pe telefon. Fără cont, fără cloud, fără încărcări.\n\nCUM FUNCȚIONEAZĂ\n• Deschide un mesaj vocal în aplicația de mesagerie, o înregistrare sau un videoclip\n• Atinge Distribuie și alege Privoice\n• Textul apare într-o notificare în câteva secunde. Atinge-l ca să-l copiezi sau să-l distribui\n\nDE CE PRIVOICE\n• Confidențial din start: sunetul e procesat pe dispozitiv și nu îl părăsește niciodată\n• Limba e detectată automat, peste 40 de limbi\n• Rapid: un minut de audio durează câteva secunde pe un telefon recent\n• Înregistrări și videoclipuri lungi, chiar de câteva ore\n• Toate transcrierile rămân salvate pe telefon, cu căutare\n• Export de subtitrări (SRT, WebVTT) cu marcaje de timp\n• Distribui mai multe fișiere deodată\n• Gratuit, fără reclame, fără urmărire, open source (GPL-3.0)\n\nLIMBI\nEngleză, spaniolă, portugheză, italiană, franceză, germană, olandeză, suedeză, norvegiană, daneză, islandeză, afrikaans, rusă, ucraineană, poloneză, cehă, slovacă, bulgară, sârbă, croată, bosniacă, slovenă, macedoneană, turcă, azeră, arabă, ebraică, persană, hindi, marathi, urdu, indoneziană, malaeză, vietnameză, khmeră, chineză, japoneză, coreeană, kazahă, kârgâză și uzbecă.\n\nModelul pentru o limbă (circa 35 MB) se descarcă o singură dată, prima oară când ai nevoie de el. După aceea, transcrierea funcționează offline.\n\nPolitica de confidențialitate: https://apps.elimeshi.top/privoice/privacy\nAsistență: support@elimeshi.top",
+  "shots": {
+    "s1": "Mesaje vocale în text",
+    "s1sub": "Direct pe telefonul tău",
+    "s2": "Distribui, primești textul",
+    "s2sub": "În câteva secunde, ca notificare",
+    "s3": "Copiere și subtitrări",
+    "s3sub": "Fiecare transcriere e salvată și poate fi căutată",
+    "s4": "100% privat",
+    "s4sub": "Înregistrările rămân pe telefon. Peste 40 de limbi, detectate automat."
+  },
+  "samples": [
+    {
+      "lang": "en",
+      "dur": "0:12",
+      "text": "Hi, it's Ana. Quick update on the kitchen renovation. The contractor can start on Monday at 8. He needs the deposit by Friday, and we still have to choose the tiles. Can you call me back when you get a chance?"
+    },
+    {
+      "lang": "en",
+      "dur": "0:09",
+      "text": "Hey, just landed. I'll grab a taxi and should be home in about forty minutes. Don't wait for me for dinner."
+    },
+    {
+      "lang": "es",
+      "dur": "0:09",
+      "text": "Hola, ya salí del trabajo. Llego en veinte minutos, ¿necesitas que compre algo para la cena?"
+    }
+  ],
+  "chat_name": "Ana"
+}

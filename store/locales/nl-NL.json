@@ -1,0 +1,25 @@
+{
+  "play_locale": "nl-NL",
+  "app_locale": "nl",
+  "dir": "ltr",
+  "speech_supported": true,
+  "title": "Privoice: Spraak naar tekst",
+  "short": "Zet spraakberichten en opnames om in tekst, privé op je eigen telefoon.",
+  "full": "Privoice zet spraakberichten, opnames en video's om in tekst, gewoon op je telefoon. Geen account, geen cloud, niets wordt geüpload.\n\nZO WERKT HET\n• Open een spraakbericht in je berichtenapp, een opname of een video\n• Tik op Delen en kies Privoice\n• Binnen een paar seconden krijg je de tekst als melding. Tik om te kopiëren of te delen\n\nWAAROM PRIVOICE\n• Privé vanaf de basis: je audio wordt op je toestel verwerkt en verlaat het nooit\n• De taal wordt automatisch herkend, meer dan 40 talen, waaronder Nederlands\n• Snel: een minuut audio duurt een paar seconden op een recente telefoon\n• Lange opnames en video's, zelfs van uren\n• Al je transcripties blijven op je telefoon bewaard, met zoekfunctie\n• Ondertitels exporteren (SRT, WebVTT) met tijdcodes\n• Meerdere bestanden tegelijk delen\n• Gratis, geen advertenties, geen tracking, open source (GPL-3.0)\n\nTALEN\nNederlands, Engels, Spaans, Portugees, Italiaans, Frans, Duits, Zweeds, Noors, Deens, IJslands, Afrikaans, Russisch, Oekraïens, Pools, Tsjechisch, Slowaaks, Bulgaars, Servisch, Kroatisch, Bosnisch, Sloveens, Macedonisch, Turks, Azerbeidzjaans, Arabisch, Hebreeuws, Perzisch, Hindi, Marathi, Urdu, Indonesisch, Maleis, Vietnamees, Khmer, Chinees, Japans, Koreaans, Kazachs, Kirgizisch en Oezbeeks.\n\nHet taalmodel (ongeveer 35 MB) wordt één keer gedownload, de eerste keer dat je het nodig hebt. Daarna werkt transcriberen ook offline.\n\nPrivacybeleid: https://apps.elimeshi.top/privoice/privacy\nSupport: support@elimeshi.top",
+  "shots": {
+    "s1": "Spraakberichten als tekst",
+    "s1sub": "Gewoon op je telefoon",
+    "s2": "Delen en je hebt de tekst",
+    "s2sub": "Binnen seconden, als melding",
+    "s3": "Kopieer, deel, ondertitel",
+    "s3sub": "Elke transcriptie wordt bewaard en is doorzoekbaar",
+    "s4": "100% privé",
+    "s4sub": "Je opnames verlaten je telefoon nooit. 40+ talen, automatisch herkend."
+  },
+  "samples": [
+    {"lang": "nl", "dur": "0:12", "text": "Hoi, met Sanne. Ik sta nog even bij de bakker, zal ik ook brood voor morgen meenemen? En vergeet niet dat Lotte om half vier van zwemles moet worden opgehaald. Bel me even als je dit hoort."},
+    {"lang": "nl", "dur": "0:08", "text": "Herinnering: de tandarts heeft de afspraak verzet naar donderdag om tien over negen. Neem je verzekeringspas mee."},
+    {"lang": "en", "dur": "0:11", "text": "Reminder for tomorrow's team meeting. We'll review the launch plan and go over the budget for the next quarter."}
+  ],
+  "chat_name": "Sanne"
+}

@@ -1,0 +1,37 @@
+{
+  "play_locale": "it-IT",
+  "app_locale": "it",
+  "dir": "ltr",
+  "speech_supported": true,
+  "title": "Privoice: da voce a testo",
+  "short": "Trasforma vocali e registrazioni in testo, in totale privacy sul telefono.",
+  "full": "Privoice trasforma messaggi vocali, registrazioni e video in testo, direttamente sul tuo telefono. Niente account, niente cloud, niente caricamenti.\n\nCOME FUNZIONA\n• Apri un vocale nella tua app di messaggi, una registrazione o un video\n• Tocca Condividi e scegli Privoice\n• Il testo arriva in una notifica in pochi secondi. Toccala per copiarlo o condividerlo\n\nPERCHÉ PRIVOICE\n• Privacy integrata: l'audio viene elaborato sul dispositivo e non lo lascia mai\n• Riconoscimento automatico della lingua, oltre 40 lingue, italiano compreso\n• Veloce: un minuto di audio richiede pochi secondi su un telefono recente\n• Registrazioni e video lunghi, anche di ore\n• Tutte le trascrizioni restano salvate sul telefono, con ricerca\n• Esporta sottotitoli (SRT, WebVTT) con timestamp\n• Condividi più file insieme\n• Gratis, senza pubblicità, senza tracciamento, open source (GPL-3.0)\n\nLINGUE\nItaliano, inglese, spagnolo, portoghese, francese, tedesco, olandese, svedese, norvegese, danese, islandese, afrikaans, russo, ucraino, polacco, ceco, slovacco, bulgaro, serbo, croato, bosniaco, sloveno, macedone, turco, azero, arabo, ebraico, persiano, hindi, marathi, urdu, indonesiano, malese, vietnamita, khmer, cinese, giapponese, coreano, kazako, kirghiso e uzbeko.\n\nIl modello di ogni lingua (circa 35 MB) si scarica una sola volta, la prima volta che serve. Dopo, la trascrizione funziona offline.\n\nInformativa sulla privacy: https://apps.elimeshi.top/privoice/privacy\nAssistenza: support@elimeshi.top",
+  "shots": {
+    "s1": "Vocali in testo",
+    "s1sub": "Direttamente sul telefono",
+    "s2": "Condividi, leggi il testo",
+    "s2sub": "In pochi secondi, in una notifica",
+    "s3": "Copia, condividi, esporta",
+    "s3sub": "Ogni trascrizione salvata e ricercabile",
+    "s4": "Privacy al 100%",
+    "s4sub": "Niente esce dal telefono. Oltre 40 lingue, riconosciute da sole."
+  },
+  "samples": [
+    {
+      "lang": "it",
+      "dur": "0:09",
+      "text": "Ciao, sono Giulia. Ti volevo dire che stasera ceniamo da mia madre alle otto. Puoi prendere tu il dolce in pasticceria? Grazie, a dopo."
+    },
+    {
+      "lang": "it",
+      "dur": "0:07",
+      "text": "Promemoria: giovedì alle dieci c'è la riunione con il commercialista. Porta le ricevute degli ultimi tre mesi."
+    },
+    {
+      "lang": "en",
+      "dur": "0:05",
+      "text": "Hi, it's me. I found the keys, they were in my other jacket. Sorry for the panic!"
+    }
+  ],
+  "chat_name": "Giulia"
+}

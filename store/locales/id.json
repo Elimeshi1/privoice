@@ -1,0 +1,25 @@
+{
+  "play_locale": "id",
+  "app_locale": "in",
+  "dir": "ltr",
+  "speech_supported": true,
+  "title": "Privoice: Suara ke Teks",
+  "short": "Ubah pesan suara dan rekaman jadi teks, langsung di ponsel, tetap privat.",
+  "full": "Privoice mengubah pesan suara, rekaman, dan video menjadi teks, langsung di ponselmu. Tanpa akun, tanpa cloud, tanpa unggahan.\n\nCARA KERJANYA\n• Buka pesan suara di aplikasi chat, rekaman, atau video\n• Ketuk Bagikan lalu pilih Privoice\n• Dalam hitungan detik, teksnya muncul sebagai notifikasi. Ketuk untuk menyalin atau membagikannya\n\nKENAPA PRIVOICE\n• Privat sejak awal: audio diproses di perangkatmu dan tidak pernah keluar dari sana\n• Bahasa terdeteksi otomatis, lebih dari 40 bahasa, termasuk bahasa Indonesia\n• Cepat: audio satu menit selesai dalam beberapa detik di ponsel keluaran terbaru\n• Rekaman dan video panjang, bahkan berjam-jam\n• Semua transkrip tersimpan di ponsel, lengkap dengan pencarian\n• Ekspor subtitle (SRT, WebVTT) dengan stempel waktu\n• Bagikan beberapa file sekaligus\n• Gratis, tanpa iklan, tanpa pelacakan, open source (GPL-3.0)\n\nBAHASA\nIndonesia, Inggris, Spanyol, Portugis, Italia, Prancis, Jerman, Belanda, Swedia, Norwegia, Denmark, Islandia, Afrikaans, Rusia, Ukraina, Polandia, Ceko, Slowakia, Bulgaria, Serbia, Kroasia, Bosnia, Slovenia, Makedonia, Turki, Azerbaijan, Arab, Ibrani, Persia, Hindi, Marathi, Urdu, Melayu, Vietnam, Khmer, Mandarin, Jepang, Korea, Kazakh, Kirgiz, dan Uzbek.\n\nModel untuk tiap bahasa (sekitar 35 MB) diunduh satu kali saja, saat pertama kali dibutuhkan. Setelah itu, transkripsi bisa berjalan offline.\n\nKebijakan privasi: https://apps.elimeshi.top/privoice/privacy\nDukungan: support@elimeshi.top",
+  "shots": {
+    "s1": "Pesan suara jadi teks",
+    "s1sub": "Langsung di ponselmu",
+    "s2": "Bagikan, teks pun jadi",
+    "s2sub": "Dalam hitungan detik, lewat notifikasi",
+    "s3": "Salin, bagikan, subtitle",
+    "s3sub": "Setiap transkrip tersimpan dan bisa dicari",
+    "s4": "100% privat",
+    "s4sub": "Rekaman tak pernah keluar dari ponsel. 40+ bahasa, deteksi otomatis."
+  },
+  "samples": [
+    {"lang": "id", "dur": "0:11", "text": "Halo, ini Putri. Aku baru keluar kantor, kayaknya sampai rumah jam tujuh. Nanti mampir beli martabak dulu ya, kamu mau yang manis atau yang telur?"},
+    {"lang": "id", "dur": "0:08", "text": "Jangan lupa, arisan keluarga dipindah ke hari Minggu jam sepuluh pagi di rumah Tante Rina."},
+    {"lang": "en", "dur": "0:11", "text": "Reminder for tomorrow's team meeting. We'll review the launch plan and go over the budget for the next quarter."}
+  ],
+  "chat_name": "Putri"
+}

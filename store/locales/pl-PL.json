@@ -1,0 +1,37 @@
+{
+  "play_locale": "pl-PL",
+  "app_locale": "pl",
+  "dir": "ltr",
+  "speech_supported": true,
+  "title": "Privoice: mowa na tekst",
+  "short": "Zamieniaj wiadomości głosowe i nagrania na tekst, prywatnie na telefonie.",
+  "full": "Privoice zamienia wiadomości głosowe, nagrania i filmy na tekst bezpośrednio na telefonie. Bez konta, bez chmury, bez wysyłania plików.\n\nJAK TO DZIAŁA\n• Otwórz wiadomość głosową w komunikatorze, nagranie lub film\n• Kliknij Udostępnij i wybierz Privoice\n• Tekst pojawi się w powiadomieniu po kilku sekundach. Kliknij, by go skopiować lub udostępnić\n\nDLACZEGO PRIVOICE\n• Prywatność od podstaw: dźwięk jest przetwarzany na urządzeniu i nigdy go nie opuszcza\n• Automatyczne rozpoznawanie języka, ponad 40 języków, w tym polski\n• Szybko: minuta nagrania to kilka sekund na nowym telefonie\n• Długie nagrania i filmy, nawet kilkugodzinne\n• Wszystkie transkrypcje zapisane na telefonie, z wyszukiwarką\n• Eksport napisów (SRT, WebVTT) ze znacznikami czasu\n• Udostępniaj kilka plików naraz\n• Za darmo, bez reklam, bez śledzenia, open source (GPL-3.0)\n\nJĘZYKI\nPolski, angielski, hiszpański, portugalski, włoski, francuski, niemiecki, niderlandzki, szwedzki, norweski, duński, islandzki, afrikaans, rosyjski, ukraiński, czeski, słowacki, bułgarski, serbski, chorwacki, bośniacki, słoweński, macedoński, turecki, azerbejdżański, arabski, hebrajski, perski, hindi, marathi, urdu, indonezyjski, malajski, wietnamski, khmerski, chiński, japoński, koreański, kazachski, kirgiski i uzbecki.\n\nModel danego języka (ok. 35 MB) pobiera się raz, gdy jest potrzebny po raz pierwszy. Potem transkrypcja działa offline.\n\nPolityka prywatności: https://apps.elimeshi.top/privoice/privacy\nPomoc: support@elimeshi.top",
+  "shots": {
+    "s1": "Głosówki na tekst",
+    "s1sub": "Bezpośrednio na telefonie",
+    "s2": "Udostępnij, czytaj tekst",
+    "s2sub": "W kilka sekund, w powiadomieniu",
+    "s3": "Kopiuj, wysyłaj, napisy",
+    "s3sub": "Każda transkrypcja zapisana, z wyszukiwarką",
+    "s4": "100% prywatnie",
+    "s4sub": "Nic nie opuszcza telefonu. 40+ języków, wykrywanych automatycznie."
+  },
+  "samples": [
+    {
+      "lang": "pl",
+      "dur": "0:08",
+      "text": "Cześć, tu Kasia. Wracam dziś później, koło siódmej. Możesz odebrać Zosię z przedszkola? Dzięki, do zobaczenia."
+    },
+    {
+      "lang": "pl",
+      "dur": "0:06",
+      "text": "Przypomnienie: w sobotę o dziesiątej jest przegląd samochodu. Weź ze sobą dowód rejestracyjny."
+    },
+    {
+      "lang": "en",
+      "dur": "0:05",
+      "text": "Hi, it's me. I'm at the pharmacy now, do you need anything else while I'm here?"
+    }
+  ],
+  "chat_name": "Kasia"
+}

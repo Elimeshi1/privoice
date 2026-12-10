@@ -1,0 +1,37 @@
+{
+  "play_locale": "tr-TR",
+  "app_locale": "tr",
+  "dir": "ltr",
+  "speech_supported": true,
+  "title": "Privoice: Sesten Yazıya",
+  "short": "Sesli mesajları ve kayıtları telefonunda, tamamen gizli şekilde yazıya dök.",
+  "full": "Privoice sesli mesajları, kayıtları ve videoları doğrudan telefonunda yazıya döker. Hesap yok, bulut yok, yükleme yok.\n\nNASIL ÇALIŞIR\n• Mesajlaşma uygulamandaki bir sesli mesajı, bir kaydı ya da videoyu aç\n• Paylaş'a dokun ve Privoice'u seç\n• Metin birkaç saniye içinde bildirim olarak gelir. Kopyalamak ya da paylaşmak için dokun\n\nNEDEN PRIVOICE\n• Gizlilik odaklı: ses cihazında işlenir ve asla dışarı çıkmaz\n• Dil otomatik algılanır, Türkçe dahil 40'tan fazla dil\n• Hızlı: yeni bir telefonda bir dakikalık ses birkaç saniyede metne dönüşür\n• Uzun kayıtlar ve videolar, saatler sürse bile\n• Tüm metinler telefonunda saklanır, arama yapılabilir\n• Zaman damgalı altyazı dışa aktarma (SRT, WebVTT)\n• Birden fazla dosyayı aynı anda paylaş\n• Ücretsiz, reklamsız, takipsiz, açık kaynak (GPL-3.0)\n\nDİLLER\nTürkçe, İngilizce, İspanyolca, Portekizce, İtalyanca, Fransızca, Almanca, Felemenkçe, İsveççe, Norveççe, Danca, İzlandaca, Afrikanca, Rusça, Ukraynaca, Lehçe, Çekçe, Slovakça, Bulgarca, Sırpça, Hırvatça, Boşnakça, Slovence, Makedonca, Azerbaycan Türkçesi, Arapça, İbranice, Farsça, Hintçe, Marathi, Urduca, Endonezce, Malayca, Vietnamca, Kmerce, Çince, Japonca, Korece, Kazakça, Kırgızca ve Özbekçe.\n\nHer dilin modeli (yaklaşık 35 MB) ilk ihtiyaç duyduğunda bir kez indirilir. Sonrasında yazıya dökme internetsiz çalışır.\n\nGizlilik politikası: https://apps.elimeshi.top/privoice/privacy\nDestek: support@elimeshi.top",
+  "shots": {
+    "s1": "Sesli mesajlar yazıya",
+    "s1sub": "Doğrudan telefonunda",
+    "s2": "Paylaş, metni al",
+    "s2sub": "Saniyeler içinde, bildirim olarak",
+    "s3": "Kopyala, paylaş, altyazı",
+    "s3sub": "Her metin kaydedilir ve aranabilir",
+    "s4": "%100 gizli",
+    "s4sub": "Kayıtların telefonundan çıkmaz. 40+ dil, otomatik algılama."
+  },
+  "samples": [
+    {
+      "lang": "tr",
+      "dur": "0:08",
+      "text": "Selam, ben Elif. Akşam yemeğine annemlere gidiyoruz, saat yedide hazır ol. Gelirken bir de tatlı alabilir misin?"
+    },
+    {
+      "lang": "tr",
+      "dur": "0:06",
+      "text": "Hatırlatma: perşembe saat onda diş randevun var. Sigorta kartını yanına almayı unutma."
+    },
+    {
+      "lang": "en",
+      "dur": "0:07",
+      "text": "Hi, quick question. Do you still have the charger I lent you last week? I need it for the trip tomorrow."
+    }
+  ],
+  "chat_name": "Elif"
+}

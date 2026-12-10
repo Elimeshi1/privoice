@@ -1,0 +1,37 @@
+{
+  "play_locale": "es-ES",
+  "app_locale": "es",
+  "dir": "ltr",
+  "speech_supported": true,
+  "title": "Privoice: Voz a texto",
+  "short": "Convierte audios y grabaciones en texto, con total privacidad en tu móvil.",
+  "full": "Privoice convierte audios, grabaciones y vídeos en texto, directamente en tu móvil. Sin cuenta, sin nube, sin subir nada.\n\nCÓMO FUNCIONA\n• Abre un audio en tu app de mensajería, una grabación o un vídeo\n• Toca Compartir y elige Privoice\n• El texto te llega en una notificación en segundos. Tócala para copiarlo o compartirlo\n\nPOR QUÉ PRIVOICE\n• Privado por diseño: el audio se procesa en tu dispositivo y nunca sale de él\n• Detecta el idioma automáticamente, más de 40 idiomas, incluido el español\n• Rápido: un minuto de audio tarda unos segundos en un móvil reciente\n• Grabaciones y vídeos largos, incluso de varias horas\n• Todas tus transcripciones se guardan en el móvil, con buscador\n• Exporta subtítulos (SRT, WebVTT) con marcas de tiempo\n• Comparte varios archivos a la vez\n• Gratis, sin anuncios, sin rastreo, de código abierto (GPL-3.0)\n\nIDIOMAS\nEspañol, inglés, portugués, italiano, francés, alemán, neerlandés, sueco, noruego, danés, islandés, afrikáans, ruso, ucraniano, polaco, checo, eslovaco, búlgaro, serbio, croata, bosnio, esloveno, macedonio, turco, azerí, árabe, hebreo, persa, hindi, maratí, urdu, indonesio, malayo, vietnamita, jemer, chino, japonés, coreano, kazajo, kirguís y uzbeko.\n\nEl modelo de cada idioma (unos 35 MB) se descarga una sola vez, la primera vez que lo necesitas. A partir de ahí, la transcripción funciona sin conexión.\n\nPolítica de privacidad: https://apps.elimeshi.top/privoice/privacy\nSoporte: support@elimeshi.top",
+  "shots": {
+    "s1": "Audios a texto",
+    "s1sub": "Directamente en tu móvil",
+    "s2": "Compártelo y lee el texto",
+    "s2sub": "En segundos, en una notificación",
+    "s3": "Copia, comparte, subtitula",
+    "s3sub": "Cada transcripción se guarda y se puede buscar",
+    "s4": "100 % privado",
+    "s4sub": "Tus audios no salen del móvil. +40 idiomas con detección automática."
+  },
+  "samples": [
+    {
+      "lang": "es",
+      "dur": "0:11",
+      "text": "Hola, soy Lucía. Te cuento: el fontanero viene mañana a las nueve, así que alguien tiene que estar en casa. Yo salgo a las ocho y media, ¿puedes quedarte tú? Luego me dices."
+    },
+    {
+      "lang": "es",
+      "dur": "0:09",
+      "text": "Recordatorio: el jueves es la cena de cumpleaños de Marta a las nueve. Ya he reservado mesa para seis, solo falta decidir qué le regalamos."
+    },
+    {
+      "lang": "en",
+      "dur": "0:08",
+      "text": "Hey, running about ten minutes late, traffic is terrible. Go ahead and order without me, I'll have whatever you're having."
+    }
+  ],
+  "chat_name": "Lucía"
+}

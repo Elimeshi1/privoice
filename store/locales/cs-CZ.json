@@ -1,0 +1,37 @@
+{
+  "play_locale": "cs-CZ",
+  "app_locale": "cs",
+  "dir": "ltr",
+  "speech_supported": true,
+  "title": "Privoice: Hlas na text",
+  "short": "Převádějte hlasové zprávy a nahrávky na text, soukromě přímo v telefonu.",
+  "full": "Privoice převádí hlasové zprávy, nahrávky a videa na text přímo ve vašem telefonu. Žádný účet, žádný cloud, nic se nikam nenahrává.\n\nJAK TO FUNGUJE\n• Otevřete hlasovou zprávu v aplikaci pro zasílání zpráv, nahrávku nebo video\n• Klepněte na Sdílet a vyberte Privoice\n• Text dorazí během pár sekund jako oznámení. Klepnutím ho zkopírujete nebo nasdílíte\n\nPROČ PRIVOICE\n• Soukromí v základu: zvuk se zpracovává ve vašem zařízení a nikdy ho neopustí\n• Jazyk se rozpozná automaticky, přes 40 jazyků včetně češtiny\n• Rychlost: minuta zvuku zabere na novějším telefonu jen pár sekund\n• Dlouhé nahrávky a videa, klidně i několikahodinové\n• Všechny přepisy zůstávají uložené v telefonu a dají se vyhledávat\n• Export titulků (SRT, WebVTT) s časovými značkami\n• Sdílení více souborů najednou\n• Zdarma, bez reklam, bez sledování, open source (GPL-3.0)\n\nJAZYKY\nČeština, angličtina, španělština, portugalština, italština, francouzština, němčina, nizozemština, švédština, norština, dánština, islandština, afrikánština, ruština, ukrajinština, polština, slovenština, bulharština, srbština, chorvatština, bosenština, slovinština, makedonština, turečtina, ázerbájdžánština, arabština, hebrejština, perština, hindština, maráthština, urdština, indonéština, malajština, vietnamština, khmerština, čínština, japonština, korejština, kazaština, kyrgyzština a uzbečtina.\n\nModel pro daný jazyk (asi 35 MB) se stáhne jen jednou, když ho poprvé potřebujete. Pak už přepis funguje i offline.\n\nZásady ochrany soukromí: https://apps.elimeshi.top/privoice/privacy\nPodpora: support@elimeshi.top",
+  "shots": {
+    "s1": "Hlasové zprávy na text",
+    "s1sub": "Přímo ve vašem telefonu",
+    "s2": "Sdílejte a máte text",
+    "s2sub": "Během pár sekund jako oznámení",
+    "s3": "Kopírovat, sdílet, titulky",
+    "s3sub": "Každý přepis se uloží a dá se vyhledat",
+    "s4": "100 % soukromí",
+    "s4sub": "Nahrávky neopustí telefon. Přes 40 jazyků s automatickou detekcí."
+  },
+  "samples": [
+    {
+      "lang": "cs",
+      "dur": "0:12",
+      "text": "Ahoj, tady Tereza. Dneska vyzvednu děti ze školky ve čtyři a pak jedeme k babičce. Kdybys byl doma před šestou, vyndej prosím maso z mrazáku. Díky, ozvu se večer."
+    },
+    {
+      "lang": "cs",
+      "dur": "0:08",
+      "text": "Připomínám zítřejší schůzku s účetní v deset. Vezmi s sebou účtenky za poslední tři měsíce a výpis z banky."
+    },
+    {
+      "lang": "en",
+      "dur": "0:11",
+      "text": "Reminder for tomorrow's team meeting. We'll review the launch plan and go over the budget for the next quarter."
+    }
+  ],
+  "chat_name": "Tereza"
+}

@@ -1,0 +1,37 @@
+{
+  "play_locale": "hu-HU",
+  "app_locale": "hu",
+  "dir": "ltr",
+  "speech_supported": false,
+  "title": "Privoice: Hangból szöveg",
+  "short": "Hangüzenetek és felvételek szöveggé alakítása, privát módon, a telefonodon.",
+  "full": "A Privoice szöveggé alakítja a hangüzeneteket, felvételeket és videókat, közvetlenül a telefonodon. Nincs fiók, nincs felhő, nincs feltöltés.\n\nHOGYAN MŰKÖDIK\n• Nyiss meg egy hangüzenetet az üzenetküldő alkalmazásban, egy felvételt vagy egy videót\n• Koppints a Megosztás gombra, és válaszd a Privoice-t\n• A szöveg pár másodpercen belül értesítésként érkezik. Koppintással másolhatod vagy megoszthatod\n\nMIÉRT A PRIVOICE\n• Alapból privát: a hangot a készüléked dolgozza fel, és sosem hagyja el azt\n• A nyelvet automatikusan felismeri, több mint 40 nyelven\n• Gyors: egy perc hang néhány másodperc egy újabb telefonon\n• Hosszú felvételek és videók, akár több órásak is\n• Minden átirat a telefonodon marad, kereshetően\n• Feliratexportálás (SRT, WebVTT) időbélyegekkel\n• Több fájl megosztása egyszerre\n• Ingyenes, reklámok és követés nélkül, nyílt forráskódú (GPL-3.0)\n\nNYELVEK\nAngol, spanyol, portugál, olasz, francia, német, holland, svéd, norvég, dán, izlandi, afrikaans, orosz, ukrán, lengyel, cseh, szlovák, bolgár, szerb, horvát, bosnyák, szlovén, macedón, török, azeri, arab, héber, perzsa, hindi, maráthi, urdu, indonéz, maláj, vietnámi, khmer, kínai, japán, koreai, kazah, kirgiz és üzbég.\n\nEgy nyelv modellje (kb. 35 MB) csak egyszer töltődik le, amikor először szükséged van rá. Utána az átírás internet nélkül is működik.\n\nAdatvédelmi irányelvek: https://apps.elimeshi.top/privoice/privacy\nTámogatás: support@elimeshi.top",
+  "shots": {
+    "s1": "Hangüzenetből szöveg",
+    "s1sub": "Közvetlenül a telefonodon",
+    "s2": "Megosztod, jön a szöveg",
+    "s2sub": "Másodperceken belül, értesítésben",
+    "s3": "Másolás, küldés, felirat",
+    "s3sub": "Minden átirat mentve van, és kereshető",
+    "s4": "100% privát",
+    "s4sub": "A felvételek a telefonon maradnak. 40+ nyelv, automatikus felismerés."
+  },
+  "samples": [
+    {
+      "lang": "en",
+      "dur": "0:12",
+      "text": "Hi, it's Anna. Quick update on the kitchen renovation. The contractor can start on Monday at 8. He needs the deposit by Friday, and we still have to choose the tiles. Can you call me back when you get a chance?"
+    },
+    {
+      "lang": "en",
+      "dur": "0:09",
+      "text": "Hey, just landed. I'll grab a taxi and should be home in about forty minutes. Don't wait for me for dinner."
+    },
+    {
+      "lang": "es",
+      "dur": "0:09",
+      "text": "Hola, ya salí del trabajo. Llego en veinte minutos, ¿necesitas que compre algo para la cena?"
+    }
+  ],
+  "chat_name": "Anna"
+}

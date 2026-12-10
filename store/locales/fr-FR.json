@@ -1,0 +1,37 @@
+{
+  "play_locale": "fr-FR",
+  "app_locale": "fr",
+  "dir": "ltr",
+  "speech_supported": true,
+  "title": "Privoice : voix en texte",
+  "short": "Vos messages vocaux et enregistrements en texte, en toute confidentialité.",
+  "full": "Privoice transforme vos messages vocaux, enregistrements et vidéos en texte, directement sur votre téléphone. Sans compte, sans cloud, sans envoi de fichiers.\n\nCOMMENT ÇA MARCHE\n• Ouvrez un message vocal dans votre messagerie, un enregistrement ou une vidéo\n• Touchez Partager et choisissez Privoice\n• Le texte arrive en notification en quelques secondes. Touchez-la pour le copier ou le partager\n\nPOURQUOI PRIVOICE\n• Confidentiel par conception : l'audio est traité sur votre appareil et n'en sort jamais\n• Détection automatique de la langue, plus de 40 langues, dont le français\n• Rapide : une minute d'audio prend quelques secondes sur un téléphone récent\n• Enregistrements et vidéos longs, même de plusieurs heures\n• Toutes vos transcriptions sont enregistrées sur le téléphone, avec recherche\n• Export de sous-titres horodatés (SRT, WebVTT)\n• Partagez plusieurs fichiers à la fois\n• Gratuit, sans pub, sans pistage, open source (GPL-3.0)\n\nLANGUES\nFrançais, anglais, espagnol, portugais, italien, allemand, néerlandais, suédois, norvégien, danois, islandais, afrikaans, russe, ukrainien, polonais, tchèque, slovaque, bulgare, serbe, croate, bosniaque, slovène, macédonien, turc, azerbaïdjanais, arabe, hébreu, persan, hindi, marathi, ourdou, indonésien, malais, vietnamien, khmer, chinois, japonais, coréen, kazakh, kirghiz et ouzbek.\n\nLe modèle de chaque langue (environ 35 Mo) est téléchargé une seule fois, la première fois que vous en avez besoin. Ensuite, la transcription fonctionne hors ligne.\n\nPolitique de confidentialité : https://apps.elimeshi.top/privoice/privacy\nAssistance : support@elimeshi.top",
+  "shots": {
+    "s1": "Vocaux en texte",
+    "s1sub": "Directement sur votre téléphone",
+    "s2": "Partagez, lisez le texte",
+    "s2sub": "En quelques secondes, en notification",
+    "s3": "Copiez, partagez, exportez",
+    "s3sub": "Chaque transcription est enregistrée, avec recherche",
+    "s4": "100 % confidentiel",
+    "s4sub": "Rien ne sort du téléphone. 40+ langues détectées automatiquement."
+  },
+  "samples": [
+    {
+      "lang": "fr",
+      "dur": "0:10",
+      "text": "Coucou, c'est Camille. Je sors du travail un peu plus tard ce soir, vers dix-neuf heures. Tu peux aller chercher Léo à la crèche ? Merci, bisous."
+    },
+    {
+      "lang": "fr",
+      "dur": "0:07",
+      "text": "Petit rappel : le rendez-vous chez le garagiste est samedi à neuf heures. Pense à prendre les papiers de la voiture."
+    },
+    {
+      "lang": "en",
+      "dur": "0:06",
+      "text": "Hi, just checking if we're still on for lunch on Thursday. I booked a table for one o'clock."
+    }
+  ],
+  "chat_name": "Camille"
+}

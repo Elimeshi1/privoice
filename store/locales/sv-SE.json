@@ -1,0 +1,37 @@
+{
+  "play_locale": "sv-SE",
+  "app_locale": "sv",
+  "dir": "ltr",
+  "speech_supported": true,
+  "title": "Privoice: Tal till text",
+  "short": "Gör röstmeddelanden och inspelningar till text, privat direkt i mobilen.",
+  "full": "Privoice gör om röstmeddelanden, inspelningar och videor till text, direkt i mobilen. Inget konto, inget moln, ingen uppladdning.\n\nSÅ FUNGERAR DET\n• Öppna ett röstmeddelande i din meddelandeapp, en inspelning eller en video\n• Tryck på Dela och välj Privoice\n• Texten kommer som en avisering inom några sekunder. Tryck för att kopiera eller dela den\n\nDÄRFÖR PRIVOICE\n• Privat från grunden: ljudet bearbetas i din enhet och lämnar den aldrig\n• Språket identifieras automatiskt, fler än 40 språk, svenska inräknat\n• Snabbt: en minut ljud tar några sekunder på en nyare mobil\n• Långa inspelningar och videor, även flera timmar långa\n• Alla transkriptioner sparas i mobilen och går att söka i\n• Exportera undertexter (SRT, WebVTT) med tidsstämplar\n• Dela flera filer på en gång\n• Gratis, utan annonser, utan spårning, öppen källkod (GPL-3.0)\n\nSPRÅK\nSvenska, engelska, spanska, portugisiska, italienska, franska, tyska, nederländska, norska, danska, isländska, afrikaans, ryska, ukrainska, polska, tjeckiska, slovakiska, bulgariska, serbiska, kroatiska, bosniska, slovenska, makedonska, turkiska, azerbajdzjanska, arabiska, hebreiska, persiska, hindi, marathi, urdu, indonesiska, malajiska, vietnamesiska, khmer, kinesiska, japanska, koreanska, kazakiska, kirgiziska och uzbekiska.\n\nModellen för ett språk (cirka 35 MB) laddas ner en gång, första gången du behöver den. Sedan fungerar transkriberingen offline.\n\nIntegritetspolicy: https://apps.elimeshi.top/privoice/privacy\nSupport: support@elimeshi.top",
+  "shots": {
+    "s1": "Röstmeddelanden till text",
+    "s1sub": "Direkt i mobilen",
+    "s2": "Dela och få texten",
+    "s2sub": "På några sekunder, som en avisering",
+    "s3": "Kopiera, dela, undertexter",
+    "s3sub": "Alla transkriptioner sparas och är sökbara",
+    "s4": "100 % privat",
+    "s4sub": "Inspelningarna stannar i mobilen. 40+ språk, identifieras automatiskt."
+  },
+  "samples": [
+    {
+      "lang": "sv",
+      "dur": "0:12",
+      "text": "Hej, det är Emma. Jag hämtar barnen på förskolan vid fyra idag och sen åker vi till mormor. Om du kommer hem före sex, kan du ta fram kycklingen ur frysen? Tack, hörs ikväll."
+    },
+    {
+      "lang": "sv",
+      "dur": "0:08",
+      "text": "Påminnelse om mötet med redovisningskonsulten på tisdag klockan tio. Ta med kvittona från de senaste månaderna."
+    },
+    {
+      "lang": "en",
+      "dur": "0:10",
+      "text": "Hi, it's me. The plumber just called, he can come Thursday morning instead. Let me know if that works for you."
+    }
+  ],
+  "chat_name": "Emma"
+}

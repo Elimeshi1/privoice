@@ -1,0 +1,37 @@
+{
+  "play_locale": "no-NO",
+  "app_locale": "nb",
+  "dir": "ltr",
+  "speech_supported": true,
+  "title": "Privoice: Tale til tekst",
+  "short": "Gjør talemeldinger og opptak om til tekst, privat rett på mobilen.",
+  "full": "Privoice gjør talemeldinger, opptak og videoer om til tekst, rett på mobilen. Ingen konto, ingen sky, ingen opplasting.\n\nSLIK FUNGERER DET\n• Åpne en talemelding i meldingsappen din, et opptak eller en video\n• Trykk på Del og velg Privoice\n• Teksten kommer som et varsel i løpet av sekunder. Trykk for å kopiere eller dele den\n\nHVORFOR PRIVOICE\n• Privat fra grunnen av: lyden behandles på enheten din og forlater den aldri\n• Språket gjenkjennes automatisk, over 40 språk, også norsk\n• Raskt: ett minutt med lyd tar noen sekunder på en nyere mobil\n• Lange opptak og videoer, selv på flere timer\n• Alle transkripsjonene lagres på mobilen, med søk\n• Eksporter undertekster (SRT, WebVTT) med tidsstempler\n• Del flere filer samtidig\n• Gratis, uten reklame, uten sporing, åpen kildekode (GPL-3.0)\n\nSPRÅK\nNorsk, engelsk, spansk, portugisisk, italiensk, fransk, tysk, nederlandsk, svensk, dansk, islandsk, afrikaans, russisk, ukrainsk, polsk, tsjekkisk, slovakisk, bulgarsk, serbisk, kroatisk, bosnisk, slovensk, makedonsk, tyrkisk, aserbajdsjansk, arabisk, hebraisk, persisk, hindi, marathi, urdu, indonesisk, malayisk, vietnamesisk, khmer, kinesisk, japansk, koreansk, kasakhisk, kirgisisk og usbekisk.\n\nModellen for et språk (rundt 35 MB) lastes ned én gang, første gang du trenger den. Etter det fungerer transkriberingen uten nett.\n\nPersonvernerklæring: https://apps.elimeshi.top/privoice/privacy\nBrukerstøtte: support@elimeshi.top",
+  "shots": {
+    "s1": "Talemeldinger til tekst",
+    "s1sub": "Rett på mobilen",
+    "s2": "Del den, få teksten",
+    "s2sub": "På sekunder, som et varsel",
+    "s3": "Kopier, del, undertekster",
+    "s3sub": "Alle transkripsjoner lagres og er søkbare",
+    "s4": "100 % privat",
+    "s4sub": "Opptakene forlater aldri mobilen. 40+ språk, gjenkjent automatisk."
+  },
+  "samples": [
+    {
+      "lang": "no",
+      "dur": "0:12",
+      "text": "Hei, det er Ingrid. Jeg henter ungene i barnehagen klokka fire i dag, og så drar vi til mormor etterpå. Hvis du kommer hjem før seks, kan du ta kyllingen ut av fryseren? Takk, snakkes i kveld."
+    },
+    {
+      "lang": "no",
+      "dur": "0:08",
+      "text": "Påminnelse om møtet med regnskapsføreren på tirsdag klokka ti. Husk å ta med kvitteringene fra de siste månedene."
+    },
+    {
+      "lang": "en",
+      "dur": "0:11",
+      "text": "Reminder for tomorrow's team meeting. We'll review the launch plan and go over the budget for the next quarter."
+    }
+  ],
+  "chat_name": "Ingrid"
+}

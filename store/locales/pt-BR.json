@@ -1,0 +1,37 @@
+{
+  "play_locale": "pt-BR",
+  "app_locale": "pt",
+  "dir": "ltr",
+  "speech_supported": true,
+  "title": "Privoice: Áudio para texto",
+  "short": "Transforme áudios e gravações em texto, com total privacidade no celular.",
+  "full": "O Privoice transforma áudios, gravações e vídeos em texto, direto no seu celular. Sem conta, sem nuvem, sem upload.\n\nCOMO FUNCIONA\n• Abra um áudio no seu app de mensagens, uma gravação ou um vídeo\n• Toque em Compartilhar e escolha o Privoice\n• O texto chega em uma notificação em segundos. Toque para copiar ou compartilhar\n\nPOR QUE O PRIVOICE\n• Privado por padrão: o áudio é processado no seu aparelho e nunca sai dele\n• Detecção automática de idioma, mais de 40 idiomas, incluindo o português\n• Rápido: um minuto de áudio leva poucos segundos em um celular recente\n• Gravações e vídeos longos, até de várias horas\n• Todas as transcrições ficam salvas no celular, com busca\n• Exporte legendas (SRT, WebVTT) com marcação de tempo\n• Compartilhe vários arquivos de uma vez\n• Grátis, sem anúncios, sem rastreamento, código aberto (GPL-3.0)\n\nIDIOMAS\nPortuguês, inglês, espanhol, italiano, francês, alemão, holandês, sueco, norueguês, dinamarquês, islandês, africâner, russo, ucraniano, polonês, tcheco, eslovaco, búlgaro, sérvio, croata, bósnio, esloveno, macedônio, turco, azerbaijano, árabe, hebraico, persa, hindi, marati, urdu, indonésio, malaio, vietnamita, khmer, chinês, japonês, coreano, cazaque, quirguiz e uzbeque.\n\nO modelo de cada idioma (cerca de 35 MB) é baixado uma única vez, na primeira vez que você precisar. Depois disso, a transcrição funciona offline.\n\nPolítica de privacidade: https://apps.elimeshi.top/privoice/privacy\nSuporte: support@elimeshi.top",
+  "shots": {
+    "s1": "Áudios em texto",
+    "s1sub": "Direto no seu celular",
+    "s2": "Compartilhou, virou texto",
+    "s2sub": "Em segundos, numa notificação",
+    "s3": "Copie, envie, legende",
+    "s3sub": "Toda transcrição fica salva e pesquisável",
+    "s4": "100% privado",
+    "s4sub": "Seus áudios nunca saem do celular. +40 idiomas, detectados sozinhos."
+  },
+  "samples": [
+    {
+      "lang": "pt",
+      "dur": "0:09",
+      "text": "Oi, aqui é a Camila. Só pra avisar que a reunião de amanhã mudou para as três da tarde. Se não der pra você, me fala que eu remarco, tá?"
+    },
+    {
+      "lang": "pt",
+      "dur": "0:07",
+      "text": "Amor, passa no mercado na volta? Precisa de leite, pão e ovos. E vê se tem aquele café que acabou."
+    },
+    {
+      "lang": "en",
+      "dur": "0:08",
+      "text": "Hi, it's me. The package arrived this morning, I left it with the neighbor downstairs. Let me know when you're home."
+    }
+  ],
+  "chat_name": "Camila"
+}

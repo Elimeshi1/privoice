@@ -1,0 +1,37 @@
+{
+  "play_locale": "de-DE",
+  "app_locale": "de",
+  "dir": "ltr",
+  "speech_supported": true,
+  "title": "Privoice: Sprache zu Text",
+  "short": "Sprachnachrichten und Aufnahmen in Text umwandeln, privat auf deinem Handy.",
+  "full": "Privoice wandelt Sprachnachrichten, Aufnahmen und Videos in Text um, direkt auf deinem Handy. Kein Konto, keine Cloud, kein Upload.\n\nSO FUNKTIONIERT'S\n• Öffne eine Sprachnachricht in deiner Messenger-App, eine Aufnahme oder ein Video\n• Tippe auf Teilen und wähle Privoice\n• Der Text kommt nach wenigen Sekunden als Benachrichtigung. Tippe darauf, um ihn zu kopieren oder zu teilen\n\nWARUM PRIVOICE\n• Konsequent privat: Das Audio wird auf deinem Gerät verarbeitet und verlässt es nie\n• Automatische Spracherkennung, über 40 Sprachen, darunter Deutsch\n• Schnell: Eine Minute Audio dauert auf einem aktuellen Handy nur wenige Sekunden\n• Lange Aufnahmen und Videos, auch mehrere Stunden\n• Alle Transkripte werden auf deinem Handy gespeichert, mit Suche\n• Untertitel mit Zeitstempeln exportieren (SRT, WebVTT)\n• Mehrere Dateien auf einmal teilen\n• Kostenlos, ohne Werbung, ohne Tracking, Open Source (GPL-3.0)\n\nSPRACHEN\nDeutsch, Englisch, Spanisch, Portugiesisch, Italienisch, Französisch, Niederländisch, Schwedisch, Norwegisch, Dänisch, Isländisch, Afrikaans, Russisch, Ukrainisch, Polnisch, Tschechisch, Slowakisch, Bulgarisch, Serbisch, Kroatisch, Bosnisch, Slowenisch, Mazedonisch, Türkisch, Aserbaidschanisch, Arabisch, Hebräisch, Persisch, Hindi, Marathi, Urdu, Indonesisch, Malaiisch, Vietnamesisch, Khmer, Chinesisch, Japanisch, Koreanisch, Kasachisch, Kirgisisch und Usbekisch.\n\nDas Modell für eine Sprache (ca. 35 MB) wird einmalig heruntergeladen, wenn du es zum ersten Mal brauchst. Danach funktioniert die Transkription offline.\n\nDatenschutzerklärung: https://apps.elimeshi.top/privoice/privacy\nSupport: support@elimeshi.top",
+  "shots": {
+    "s1": "Sprachnachricht zu Text",
+    "s1sub": "Direkt auf deinem Handy",
+    "s2": "Teilen, Text erhalten",
+    "s2sub": "In Sekunden, als Benachrichtigung",
+    "s3": "Kopieren und teilen",
+    "s3sub": "Jedes Transkript gespeichert und durchsuchbar, mit Untertiteln",
+    "s4": "100 % privat",
+    "s4sub": "Nichts verlässt dein Handy. Über 40 Sprachen, automatisch erkannt."
+  },
+  "samples": [
+    {
+      "lang": "de",
+      "dur": "0:10",
+      "text": "Hallo, hier ist Lena. Ich wollte nur sagen, dass der Handwerker morgen um acht kommt. Kannst du ihm die Tür aufmachen? Ich bin ab sieben im Büro."
+    },
+    {
+      "lang": "de",
+      "dur": "0:08",
+      "text": "Kurze Erinnerung: Am Samstag ist der Elternabend um halb sieben. Bitte bring die unterschriebenen Formulare mit."
+    },
+    {
+      "lang": "en",
+      "dur": "0:07",
+      "text": "Hey, I'm at the station now. The train is delayed by fifteen minutes, so don't rush. See you soon."
+    }
+  ],
+  "chat_name": "Lena"
+}

@@ -1,0 +1,25 @@
+{
+  "play_locale": "ms",
+  "app_locale": "ms",
+  "dir": "ltr",
+  "speech_supported": true,
+  "title": "Privoice: Suara ke Teks",
+  "short": "Tukar mesej suara dan rakaman kepada teks, secara peribadi di telefon anda.",
+  "full": "Privoice menukar mesej suara, rakaman dan video kepada teks, terus di telefon anda. Tiada akaun, tiada awan, tiada muat naik.\n\nCARA IA BERFUNGSI\n• Buka mesej suara dalam aplikasi pemesejan anda, rakaman atau video\n• Ketik Kongsi dan pilih Privoice\n• Teks akan tiba sebagai pemberitahuan dalam beberapa saat. Ketik untuk menyalin atau berkongsi\n\nKENAPA PRIVOICE\n• Peribadi dari asas: audio anda diproses pada peranti dan tidak pernah keluar daripadanya\n• Bahasa dikesan secara automatik, lebih 40 bahasa, termasuk bahasa Melayu\n• Pantas: audio seminit siap dalam beberapa saat pada telefon terkini\n• Rakaman dan video panjang, malah berjam-jam\n• Semua transkrip disimpan di telefon anda, dengan carian\n• Eksport sari kata (SRT, WebVTT) dengan cap masa\n• Kongsi beberapa fail sekali gus\n• Percuma, tiada iklan, tiada penjejakan, sumber terbuka (GPL-3.0)\n\nBAHASA\nMelayu, Inggeris, Sepanyol, Portugis, Itali, Perancis, Jerman, Belanda, Sweden, Norway, Denmark, Iceland, Afrikaans, Rusia, Ukraine, Poland, Czech, Slovak, Bulgaria, Serbia, Croatia, Bosnia, Slovenia, Macedonia, Turki, Azerbaijan, Arab, Ibrani, Parsi, Hindi, Marathi, Urdu, Indonesia, Vietnam, Khmer, Cina, Jepun, Korea, Kazakh, Kirghiz dan Uzbek.\n\nModel bagi setiap bahasa (kira-kira 35 MB) dimuat turun sekali sahaja, kali pertama anda memerlukannya. Selepas itu, transkripsi berfungsi tanpa internet.\n\nDasar privasi: https://apps.elimeshi.top/privoice/privacy\nSokongan: support@elimeshi.top",
+  "shots": {
+    "s1": "Mesej suara jadi teks",
+    "s1sub": "Terus di telefon anda",
+    "s2": "Kongsi, terus dapat teks",
+    "s2sub": "Dalam beberapa saat, sebagai pemberitahuan",
+    "s3": "Salin, kongsi, sari kata",
+    "s3sub": "Setiap transkrip disimpan dan boleh dicari",
+    "s4": "100% peribadi",
+    "s4sub": "Rakaman tak pernah keluar dari telefon. 40+ bahasa, dikesan automatik."
+  },
+  "samples": [
+    {"lang": "ms", "dur": "0:11", "text": "Hai, ni Aisyah. Saya baru habis kerja, dalam pukul tujuh sampai rumah. Nak saya tapau nasi lemak untuk makan malam tak?"},
+    {"lang": "ms", "dur": "0:08", "text": "Peringatan, mesyuarat PIBG sekolah esok pukul lapan malam. Jangan lupa bawa borang yang cikgu bagi minggu lepas."},
+    {"lang": "en", "dur": "0:11", "text": "Reminder for tomorrow's team meeting. We'll review the launch plan and go over the budget for the next quarter."}
+  ],
+  "chat_name": "Aisyah"
+}

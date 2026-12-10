@@ -51,6 +51,7 @@ class TranscribeService : Service() {
     private val pending = AtomicInteger(0)
     @Volatile private var lastStartId = 0
     private lateinit var nm: NotificationManager
+    @Volatile private var fgTypes = 0
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -63,7 +64,12 @@ class TranscribeService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         lastStartId = startId
-        startFg(progressNotif(JobStatus(getString(R.string.waiting))))
+        // Model downloads are a data transfer (dataSync); transcription is local media processing
+        // (mediaProcessing on Android 15+, which has no such type before, so dataSync there).
+        val type = if (intent?.action == ACTION_DOWNLOAD || Build.VERSION.SDK_INT < 35)
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC else ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROCESSING
+        fgTypes = fgTypes or type
+        startForeground(FG_ID, progressNotif(JobStatus(getString(R.string.waiting))), fgTypes or type)
         UpdateWorker.schedule(this)
         if (intent?.action == ACTION_DOWNLOAD) {
             val m = Catalog.model(this, intent.getStringExtra("file") ?: return START_NOT_STICKY) ?: return START_NOT_STICKY
@@ -93,15 +99,11 @@ class TranscribeService : Service() {
     override fun onTimeout(startId: Int, fgsType: Int) { stopSelf() }
 
     private fun finishIfIdle() {
+        fgTypes = 0
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelfResult(lastStartId)
     }
 
-    private fun startFg(n: Notification) {
-        val type = if (Build.VERSION.SDK_INT >= 35) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROCESSING
-                   else ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
-        startForeground(FG_ID, n, type)
-    }
 
     private fun progressNotif(s: JobStatus): Notification =
         Notification.Builder(this, CH_PROGRESS)

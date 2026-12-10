@@ -1,0 +1,37 @@
+{
+  "play_locale": "da-DK",
+  "app_locale": "da",
+  "dir": "ltr",
+  "speech_supported": true,
+  "title": "Privoice: Tale til tekst",
+  "short": "Gør talebeskeder og optagelser til tekst, privat direkte på din telefon.",
+  "full": "Privoice laver talebeskeder, optagelser og videoer om til tekst, direkte på din telefon. Ingen konto, ingen sky, ingen upload.\n\nSÅDAN VIRKER DET\n• Åbn en talebesked i din beskedapp, en optagelse eller en video\n• Tryk på Del, og vælg Privoice\n• Teksten kommer som en notifikation på få sekunder. Tryk for at kopiere eller dele den\n\nDERFOR PRIVOICE\n• Privat fra start: lyden behandles på din enhed og forlader den aldrig\n• Sproget genkendes automatisk, over 40 sprog, også dansk\n• Hurtig: et minuts lyd tager få sekunder på en nyere telefon\n• Lange optagelser og videoer, også på flere timer\n• Alle dine transskriptioner gemmes på telefonen, med søgning\n• Eksportér undertekster (SRT, WebVTT) med tidsstempler\n• Del flere filer på én gang\n• Gratis, uden reklamer, uden sporing, open source (GPL-3.0)\n\nSPROG\nDansk, engelsk, spansk, portugisisk, italiensk, fransk, tysk, nederlandsk, svensk, norsk, islandsk, afrikaans, russisk, ukrainsk, polsk, tjekkisk, slovakisk, bulgarsk, serbisk, kroatisk, bosnisk, slovensk, makedonsk, tyrkisk, aserbajdsjansk, arabisk, hebraisk, persisk, hindi, marathi, urdu, indonesisk, malajisk, vietnamesisk, khmer, kinesisk, japansk, koreansk, kasakhisk, kirgisisk og usbekisk.\n\nModellen til et sprog (cirka 35 MB) hentes én gang, første gang du skal bruge den. Derefter virker transskriberingen offline.\n\nPrivatlivspolitik: https://apps.elimeshi.top/privoice/privacy\nSupport: support@elimeshi.top",
+  "shots": {
+    "s1": "Talebeskeder til tekst",
+    "s1sub": "Direkte på din telefon",
+    "s2": "Del den, få teksten",
+    "s2sub": "På få sekunder, som en notifikation",
+    "s3": "Kopiér, del, undertekster",
+    "s3sub": "Alle transskriptioner gemmes og kan søges i",
+    "s4": "100 % privat",
+    "s4sub": "Optagelserne bliver på telefonen. 40+ sprog, genkendt automatisk."
+  },
+  "samples": [
+    {
+      "lang": "da",
+      "dur": "0:13",
+      "text": "Hej, det er Sofie. Jeg henter børnene i børnehaven klokken fire i dag, og bagefter kører vi ud til mormor. Hvis du er hjemme før seks, så tag lige kyllingen op af fryseren. Tak, vi snakkes i aften."
+    },
+    {
+      "lang": "da",
+      "dur": "0:07",
+      "text": "Husk mødet med revisoren på tirsdag klokken ti. Tag kvitteringerne fra de sidste par måneder med."
+    },
+    {
+      "lang": "en",
+      "dur": "0:09",
+      "text": "Hey, just landed. I'll grab a taxi and should be home in about forty minutes. Don't wait for me for dinner."
+    }
+  ],
+  "chat_name": "Sofie"
+}

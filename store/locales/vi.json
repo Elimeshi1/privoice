@@ -1,0 +1,25 @@
+{
+  "play_locale": "vi",
+  "app_locale": "vi",
+  "dir": "ltr",
+  "speech_supported": true,
+  "title": "Privoice: Giọng nói thành chữ",
+  "short": "Chuyển tin nhắn thoại và ghi âm thành văn bản, riêng tư, ngay trên điện thoại.",
+  "full": "Privoice chuyển tin nhắn thoại, bản ghi âm và video thành văn bản, ngay trên điện thoại của bạn. Không cần tài khoản, không dùng đám mây, không tải lên.\n\nCÁCH SỬ DỤNG\n• Mở một tin nhắn thoại trong ứng dụng nhắn tin, một bản ghi âm hoặc một video\n• Nhấn Chia sẻ và chọn Privoice\n• Chỉ vài giây sau, văn bản hiện ra dưới dạng thông báo. Nhấn để sao chép hoặc chia sẻ\n\nVÌ SAO CHỌN PRIVOICE\n• Riêng tư ngay từ thiết kế: âm thanh được xử lý trên máy và không bao giờ rời khỏi thiết bị\n• Tự động nhận diện ngôn ngữ, hơn 40 ngôn ngữ, có cả tiếng Việt\n• Nhanh: một phút âm thanh chỉ mất vài giây trên điện thoại đời mới\n• Hỗ trợ bản ghi âm và video dài, kể cả hàng giờ\n• Mọi bản chép lời được lưu trên điện thoại, có tìm kiếm\n• Xuất phụ đề (SRT, WebVTT) kèm mốc thời gian\n• Chia sẻ nhiều tệp cùng lúc\n• Miễn phí, không quảng cáo, không theo dõi, mã nguồn mở (GPL-3.0)\n\nNGÔN NGỮ\nTiếng Việt, Anh, Tây Ban Nha, Bồ Đào Nha, Ý, Pháp, Đức, Hà Lan, Thụy Điển, Na Uy, Đan Mạch, Iceland, Afrikaans, Nga, Ukraina, Ba Lan, Séc, Slovakia, Bulgaria, Serbia, Croatia, Bosnia, Slovenia, Macedonia, Thổ Nhĩ Kỳ, Azerbaijan, Ả Rập, Hebrew, Ba Tư, Hindi, Marathi, Urdu, Indonesia, Mã Lai, Khmer, Trung, Nhật, Hàn, Kazakh, Kyrgyz và Uzbek.\n\nMô hình cho mỗi ngôn ngữ (khoảng 35 MB) chỉ tải về một lần, khi bạn cần đến lần đầu. Sau đó, việc chép lời hoạt động cả khi không có mạng.\n\nChính sách quyền riêng tư: https://apps.elimeshi.top/privoice/privacy\nHỗ trợ: support@elimeshi.top",
+  "shots": {
+    "s1": "Tin nhắn thoại thành chữ",
+    "s1sub": "Ngay trên điện thoại của bạn",
+    "s2": "Chia sẻ là có văn bản",
+    "s2sub": "Chỉ vài giây, hiện qua thông báo",
+    "s3": "Sao chép, chia sẻ, phụ đề",
+    "s3sub": "Mọi bản chép lời đều được lưu và tìm kiếm được",
+    "s4": "Riêng tư 100%",
+    "s4sub": "Ghi âm không bao giờ rời điện thoại. Hơn 40 ngôn ngữ, tự nhận diện."
+  },
+  "samples": [
+    {"lang": "vi", "dur": "0:11", "text": "Alo, Lan đây. Em vừa tan làm, khoảng bảy giờ về tới nhà. Anh nấu cơm trước giúp em nhé, em ghé chợ mua thêm ít rau với cá."},
+    {"lang": "vi", "dur": "0:08", "text": "Nhắc mọi người, buổi họp phụ huynh dời sang sáng thứ Bảy lúc tám giờ. Nhớ mang theo sổ liên lạc của con."},
+    {"lang": "en", "dur": "0:11", "text": "Reminder for tomorrow's team meeting. We'll review the launch plan and go over the budget for the next quarter."}
+  ],
+  "chat_name": "Lan"
+}
