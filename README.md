@@ -4,6 +4,15 @@ Android app (package `com.privoice.app`). Share a voice message, recording or vi
 transcript in a notification within seconds. Everything runs on the device: no account, no cloud, no tracking.
 Speech recognition is [dkaraush/tinyasr](https://github.com/dkaraush/tinyasr) (GPL-3.0); the app is GPL-3.0 too.
 
+https://github.com/user-attachments/assets/fd59d39a-f976-480c-ad85-241cd8e6ce3e
+
+<p align="center">
+  <img src="store/screenshots/en-US/1.png" width="22%" alt="Transcripts list">
+  <img src="store/screenshots/en-US/2.png" width="22%" alt="Share a voice message, get a notification">
+  <img src="store/screenshots/en-US/3.png" width="22%" alt="Copy, share, subtitles">
+  <img src="store/screenshots/en-US/4.png" width="22%" alt="Private, 40+ languages">
+</p>
+
 Website and privacy policy: https://apps.elimeshi.top/privoice/ (source in the `elimeshi-top` repo).
 
 ## Layout
