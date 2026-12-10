@@ -67,7 +67,9 @@ https://apps.elimeshi.top/privoice/privacy
 > 1) Downloading a speech-recognition model (about 35 MB) the first time the user transcribes a recording in a new language, or when the user taps Download on the Languages screen. The transcription the user requested waits for this download. 2) On Android 14 and earlier, where the media-processing type does not exist, the same type is used for the user-initiated local transcription of a shared file (local file processing). Both are started by an explicit user action and stop when finished.
 - Impact if deferred or interrupted: The requested transcription cannot start until the model is downloaded.
 
-**סרטון (אחד לשניהם, 30–60 שניות):** פותחים הודעה קולית באפליקציית הודעות → שתף → Privoice → רואים התראת "מוריד מודל" ואז "מתמלל" → מגיעה התראת התוצאה → לוחצים עליה ורואים את הטקסט. מקליטים עם מקליט המסך של הטלפון, במכשיר שעוד אין בו את המודל של השפה (או אחרי שמוחקים אותו במסך השפות).
+**קישור הסרטון לשני הסוגים:** https://www.youtube.com/watch?v=AiQXHlPJP0I
+
+**איך נבנה הסרטון:** פותחים הודעה קולית באפליקציית הודעות → שתף → Privoice → רואים התראת "מוריד מודל" ואז "מתמלל" → מגיעה התראת התוצאה → לוחצים עליה ורואים את הטקסט. מקליטים עם מקליט המסך של הטלפון, במכשיר שעוד אין בו את המודל של השפה (או אחרי שמוחקים אותו במסך השפות).
 
 ## 5. Release
 - Production → Create new release → להעלות את ה-AAB (`app/build/outputs/bundle/release/app-release.aab`).
@@ -79,5 +81,5 @@ https://apps.elimeshi.top/privoice/privacy
 ## לפני ההגשה
 - [x] הריפו Elimeshi1/privoice ציבורי (10.12.2026).
 - [ ] לבנות AAB חדש (`./gradlew bundleRelease`) עם תיקון סוגי ה-foreground service, ולהעלות את versionCode אם כבר הועלה AAB קודם.
-- [ ] להעלות את `video/privoice-fgs-demo.mp4` (סרטון הסבר מונפש, 37 שניות) ליוטיוב כ-Unlisted ולהדביק את הקישור בהצהרת ה-foreground service. לבנייה מחדש: `python3 store/video/video.py`.
+- [x] סרטון ההסבר ביוטיוב (Unlisted): https://www.youtube.com/watch?v=AiQXHlPJP0I . לבנייה מחדש: `python3 store/video/video.py`.
 - [x] elimeshi.top מאומת ב-Search Console (Domain property, דרך רשומת ה-TXT הקיימת; לא למחוק אותה).
