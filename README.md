@@ -4,7 +4,7 @@ Android app (package `com.privoice.app`). Share a voice message, recording or vi
 transcript in a notification within seconds. Everything runs on the device: no account, no cloud, no tracking.
 Speech recognition is [dkaraush/tinyasr](https://github.com/dkaraush/tinyasr) (GPL-3.0); the app is GPL-3.0 too.
 
-https://github.com/user-attachments/assets/fd59d39a-f976-480c-ad85-241cd8e6ce3e
+https://github.com/user-attachments/assets/ab16d1d0-34d8-4183-b2c2-404404404b93
 
 <p align="center">
   <img src="store/screenshots/en-US/1.png" width="22%" alt="Transcripts list">
